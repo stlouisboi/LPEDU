@@ -28,7 +28,6 @@ export default function AdmissionPage() {
     message: "",
   });
   const [state, setState] = useState("idle"); // idle | loading | success | error
-  const [seats, setSeats] = useState(null);
   const [gateCleared, setGateCleared] = useState(false);
   const [gateChecked, setGateChecked] = useState(false);
   const API = process.env.REACT_APP_BACKEND_URL;
@@ -39,13 +38,6 @@ export default function AdmissionPage() {
     setGateCleared(cleared);
     setGateChecked(true);
   }, []);
-
-  useEffect(() => {
-    fetch(`${API}/api/cohort-seats`)
-      .then((r) => r.json())
-      .then(setSeats)
-      .catch(() => {});
-  }, [API]);
 
   const handleChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -186,38 +178,17 @@ export default function AdmissionPage() {
         {/* Header — selective admission */}
         <div style={{ marginBottom: "2.75rem" }}>
           {/* Cohort status chip */}
-          <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "rgba(34,197,94,0.07)", border: "1px solid rgba(34,197,94,0.25)", padding: "0.35rem 0.875rem", marginBottom: seats ? "0.75rem" : "1.75rem" }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "rgba(34,197,94,0.07)", border: "1px solid rgba(34,197,94,0.25)", padding: "0.35rem 0.875rem", marginBottom: "1.75rem" }}>
             <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#22c55e", boxShadow: "0 0 6px rgba(34,197,94,0.6)", display: "inline-block", flexShrink: 0 }} />
-            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.571rem", fontWeight: 700, letterSpacing: "0.20em", textTransform: "uppercase", color: "rgba(34,197,94,0.85)" }}>COHORT STATUS: ACCEPTING REQUESTS</span>
+            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.571rem", fontWeight: 700, letterSpacing: "0.20em", textTransform: "uppercase", color: "rgba(34,197,94,0.85)" }}>ENROLLMENT STATUS: ACCEPTING REQUESTS</span>
           </div>
 
-          {/* Live cohort fill bar */}
-          {seats && (
-            <div style={{ marginBottom: "1.75rem" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.375rem" }}>
-                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.524rem", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(197,160,89,0.50)" }}>
-                  {seats.taken} of {seats.total} seats filled this cohort
-                </span>
-                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.524rem", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: seats.remaining <= 3 ? "rgba(239,68,68,0.70)" : "rgba(197,160,89,0.45)" }}>
-                  {seats.remaining} remaining
-                </span>
-              </div>
-              <div style={{ height: 3, background: "rgba(255,255,255,0.06)", position: "relative", overflow: "hidden" }}>
-                <div style={{
-                  position: "absolute", top: 0, left: 0, height: "100%",
-                  width: `${Math.round((seats.taken / seats.total) * 100)}%`,
-                  background: seats.remaining <= 3 ? "#ef4444" : "#C5A059",
-                  transition: "width 0.8s ease",
-                  boxShadow: `0 0 8px ${seats.remaining <= 3 ? "rgba(239,68,68,0.45)" : "rgba(197,160,89,0.40)"}`,
-                }} />
-              </div>
-            </div>
-          )}
+          {/* Fill bar removed — evergreen enrollment, no seat count */}
 
           <p
             data-testid="admission-page-label"
             style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.619rem", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(197,160,89,0.55)", marginBottom: "1.25rem" }}
-          >LP-STD-001 · COHORT ADMISSION</p>
+          >LP-STD-001 · ADMISSION PROTOCOL</p>
 
           <h1 style={{ fontFamily: "'Newsreader', 'Playfair Display', serif", fontWeight: 700, fontSize: "clamp(1.875rem, 4vw, 2.75rem)", color: "#FFFFFF", lineHeight: 1.1, letterSpacing: "-0.025em", marginBottom: "1.75rem" }}>
             Selective Admission to the LaunchPath Standard.
@@ -263,6 +234,76 @@ export default function AdmissionPage() {
           </div>
         </div>
 
+        {/* ── The Operating Reality ─────────────────────────── */}
+        <div style={{ marginBottom: "2.5rem" }}>
+          <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.619rem", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(197,160,89,0.60)", marginBottom: "1rem" }}>
+            THE OPERATING REALITY
+          </p>
+
+          {/* Primary stat */}
+          <div style={{ background: "rgba(197,160,89,0.06)", border: "1px solid rgba(197,160,89,0.20)", borderLeft: "3px solid rgba(197,160,89,0.60)", padding: "1.25rem 1.5rem", marginBottom: "2px" }}>
+            <p style={{ fontFamily: "'Newsreader', 'Playfair Display', serif", fontWeight: 700, fontSize: "1.375rem", color: "#C5A059", lineHeight: 1.1, marginBottom: "0.375rem" }}>
+              33&ndash;45% of new carriers go inactive within 2&ndash;3 years
+            </p>
+            <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.571rem", letterSpacing: "0.12em", color: "rgba(197,160,89,0.50)" }}>
+              Source: FMCSA registration data
+            </p>
+          </div>
+
+          {/* Three failure patterns */}
+          {[
+            { label: "Undercapitalization", detail: "$10,300\u2013$18,800/month operating costs per truck \u2014 most carriers do not model this before they dispatch load one." },
+            { label: "Regulatory non-compliance", detail: "Average FMCSA fine: approximately $6,000. Serious violations: up to $79,000. A single audit with unresolved deficiencies can close the authority." },
+            { label: "Poor management", detail: "Missing systems, no recordkeeping, no driver qualification process. These are infrastructure problems. The audit only reveals what was never built." },
+          ].map((row, i) => (
+            <div key={i} style={{ display: "flex", gap: "1rem", alignItems: "flex-start", background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.07)", borderTop: "none", padding: "1rem 1.25rem" }}>
+              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.571rem", fontWeight: 700, color: "rgba(197,160,89,0.55)", letterSpacing: "0.1em", flexShrink: 0, marginTop: "0.15rem" }}>{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 700, fontSize: "0.810rem", color: "rgba(255,255,255,0.80)", marginBottom: "0.2rem" }}>{row.label}</p>
+                <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.714rem", color: "rgba(255,255,255,0.45)", lineHeight: 1.6, margin: 0 }}>{row.detail}</p>
+              </div>
+            </div>
+          ))}
+
+          {/* Cost comparison */}
+          <div style={{ background: "rgba(197,160,89,0.04)", border: "1px solid rgba(197,160,89,0.18)", borderTop: "2px solid rgba(197,160,89,0.40)", padding: "1.125rem 1.5rem", marginTop: "2px" }}>
+            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.924rem", color: "rgba(255,255,255,0.72)", lineHeight: 1.75, marginBottom: "0.625rem" }}>
+              <span style={{ color: "#C5A059", fontWeight: 700 }}>$5,000&ndash;$25,000 per violation</span> vs. <span style={{ color: "#C5A059", fontWeight: 700 }}>$2,500 LaunchPath investment.</span>
+            </p>
+            <p style={{ fontFamily: "'Newsreader', 'Playfair Display', serif", fontWeight: 600, fontSize: "0.95rem", color: "#FFFFFF", fontStyle: "italic", lineHeight: 1.65, margin: 0 }}>
+              &ldquo;The investment is not the risk. The absence of infrastructure is the risk.&rdquo;
+            </p>
+          </div>
+        </div>
+
+        {/* ── What You Will Build ───────────────────────────── */}
+        <div style={{ marginBottom: "2.5rem" }}>
+          <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.619rem", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(197,160,89,0.60)", marginBottom: "0.625rem" }}>
+            WHAT YOU WILL BUILD
+          </p>
+          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.857rem", color: "rgba(255,255,255,0.45)", lineHeight: 1.65, marginBottom: "1.25rem" }}>
+            Carriers do not just watch lessons. They produce deliverables &mdash; eight compliance infrastructure components that constitute a complete operating system.
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "2px" }}>
+            {[
+              { code: "D-01", label: "Carrier Operating Profile", note: "Authority, registration, and operating parameters documented" },
+              { code: "D-02", label: "Complete Driver Qualification File", note: "CDL, MVR, road test, medical cert, and 391 checklist" },
+              { code: "D-03", label: "Compliance File System", note: "FMCSA-ready recordkeeping structure for audit-day access" },
+              { code: "D-04", label: "Insurance & Risk Strategy", note: "Coverage limits, MCS-90 verification, and renewal calendar" },
+              { code: "D-05", label: "Vehicle Maintenance Program", note: "Inspection schedule, DVIR system, and defect tracking" },
+              { code: "D-06", label: "Financial Controls & Cash-Flow Plan", note: "Cost-per-mile model, rate floor, and reserve protocol" },
+              { code: "D-07", label: "Hiring & Onboarding Protocol", note: "Driver qualification sequence from application to dispatch" },
+              { code: "D-08", label: "Recordkeeping & Audit-Readiness System", note: "Pre-audit simulation framework completed in Week 11" },
+            ].map((d) => (
+              <div key={d.code} style={{ background: "rgba(197,160,89,0.03)", border: "1px solid rgba(197,160,89,0.12)", padding: "1rem 1.125rem" }}>
+                <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.524rem", fontWeight: 700, letterSpacing: "0.16em", color: "rgba(197,160,89,0.55)", marginBottom: "0.4rem" }}>{d.code}</p>
+                <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.810rem", fontWeight: 700, color: "rgba(255,255,255,0.78)", marginBottom: "0.25rem" }}>{d.label}</p>
+                <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.667rem", color: "rgba(255,255,255,0.35)", lineHeight: 1.5, margin: 0 }}>{d.note}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* ── Price Anchor — Block 10 ────────────────────────── */}
         <div style={{
           background: "rgba(197,160,89,0.05)",
@@ -277,39 +318,13 @@ export default function AdmissionPage() {
             fontSize: "0.714rem", fontWeight: 700,
             letterSpacing: "0.18em", textTransform: "uppercase",
             color: "rgba(197,160,89,0.70)", marginBottom: "0.75rem",
-          }}>LP-STD-001 — FIRST COHORT</p>
+          }}>LP-STD-001 — THE STANDARD</p>
           <p style={{
             fontFamily: "'Newsreader', 'Playfair Display', serif",
             fontWeight: 700, fontSize: "1.375rem",
             color: "#C5A059", lineHeight: 1.2, marginBottom: "0.875rem",
-          }}>$2,500 &nbsp;·&nbsp; 12 carriers maximum &nbsp;·&nbsp; Reviewed individually</p>
+          }}>$2,500 &nbsp;·&nbsp; Reviewed individually</p>
 
-          {/* Live seats counter */}
-          {seats && (
-            <div data-testid="seats-remaining-counter" style={{
-              display: "inline-flex", alignItems: "center", gap: "0.5rem",
-              background: seats.remaining <= 3 ? "rgba(239,68,68,0.10)" : "rgba(197,160,89,0.08)",
-              border: `1px solid ${seats.remaining <= 3 ? "rgba(239,68,68,0.35)" : "rgba(197,160,89,0.25)"}`,
-              padding: "0.375rem 0.75rem",
-              marginBottom: "0.875rem",
-            }}>
-              <span style={{
-                width: 7, height: 7, borderRadius: "50%",
-                background: seats.remaining <= 3 ? "#ef4444" : "#C5A059",
-                display: "inline-block", flexShrink: 0,
-                boxShadow: seats.remaining <= 3 ? "0 0 6px rgba(239,68,68,0.6)" : "0 0 6px rgba(197,160,89,0.5)",
-              }} />
-              <span style={{
-                fontFamily: "'JetBrains Mono', monospace", fontSize: "0.714rem",
-                fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase",
-                color: seats.remaining <= 3 ? "#fca5a5" : "rgba(197,160,89,0.85)",
-              }}>
-                {seats.remaining === 0
-                  ? "Cohort full — join waitlist"
-                  : `${seats.remaining} of ${seats.total} seats remaining`}
-              </span>
-            </div>
-          )}
           <p style={{
             fontFamily: "'Inter', sans-serif",
             fontSize: "0.938rem",
@@ -332,7 +347,7 @@ export default function AdmissionPage() {
               { n: "01", t: "Email confirmation sent", d: "Immediately" },
               { n: "02", t: "Station Custodian reviews your request", d: "Within 24–48 hours" },
               { n: "03", t: "Admission decision sent", d: "Via email" },
-              { n: "04", t: "Payment link sent if admitted", d: "Secures your cohort seat" },
+              { n: "04", t: "Payment link sent if admitted", d: "Secures your enrollment" },
               { n: "05", t: "Orientation begins", d: "Ground 0 + Module 1 within 24 hrs of payment" },
             ].map(s => (
               <div key={s.n} style={{ display: "flex", gap: "0.625rem", alignItems: "flex-start", flex: "1 1 160px" }}>
@@ -400,7 +415,7 @@ export default function AdmissionPage() {
               {[
                 { label: "SC REVIEWED", hint: "Not automated — read by hand" },
                 { label: "24–48H DECISION", hint: "Every request receives a reply" },
-                { label: "12 SEATS / QUARTER", hint: "Cohort is limited by design" },
+                { label: "SELECTIVE ADMISSION", hint: "Every request reviewed individually" },
                 { label: "STRIPE SECURED", hint: "Payment only on admission" },
               ].map((t) => (
                 <div key={t.label} style={{ display: "flex", flexDirection: "column", gap: "0.15rem", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.09)", padding: "0.625rem 0.875rem", flex: "1 1 140px" }}>
@@ -575,7 +590,7 @@ export default function AdmissionPage() {
                     { n: "01", t: "You receive an email confirmation immediately." },
                     { n: "02", t: "The Station Custodian reviews your request — within 24–48 hours." },
                     { n: "03", t: "Admission decision sent via email." },
-                    { n: "04", t: "If admitted: payment link sent to secure your cohort seat." },
+                    { n: "04", t: "If admitted: payment link sent to secure your enrollment." },
                     { n: "05", t: "Orientation begins: Ground 0 + Module 1 unlock within 24 hours of payment." },
                   ].map(s => (
                     <div key={s.n} style={{ display: "flex", gap: "0.875rem", alignItems: "flex-start" }}>
@@ -624,7 +639,7 @@ export default function AdmissionPage() {
                 fontStyle: "italic",
                 marginTop: "-0.75rem",
               }}>
-                No payment is required at this step. Admission requests are reviewed before cohort placement.
+                No payment is required at this step. Admission requests are reviewed individually.
               </p>
             </div>
           </form>

@@ -6,7 +6,7 @@ const CARD_META = [
   { label: 'Credential Issued', value: 'Verified Registry ID' },
   { label: 'Verification Level', value: 'Five Station Custodian Audits' },
   { label: 'Pre-Audit Simulation', value: 'Week 11 Integrity Audit' },
-  { label: 'Cohort Capacity', value: '12 Carriers · LP-COH-002' },
+  { label: 'Enrollment', value: 'Now Accepting · LP-STD-001' },
 ];
 
 const mono = { fontFamily: 'JetBrains Mono, monospace' };

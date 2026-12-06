@@ -11,7 +11,7 @@ export default function FinalCTASection({ handleAuthorize, checkoutLoading, hand
       </h2>
       <p style={{ ...serif, fontSize: 17, color: T.mist, lineHeight: 1.7, maxWidth: 560, marginBottom: 48 }}>
         Admission is reviewed before enrollment is confirmed.
-        The LaunchPath Standard is limited to 12 carriers per cohort.
+        The LaunchPath Standard accepts qualified carriers. Enrollment is open.
         No payment is required at this step.
       </p>
 

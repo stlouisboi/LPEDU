@@ -43,7 +43,7 @@ const MODULES = [
     number: "G0-5",
     title: "The 16 Deadly Sins",
     description:
-      "There are 16 documented failure patterns responsible for the majority of new entrant authority failures. These are not random errors — they are predictable, recurring, and preventable. This module identifies each one, maps it to the AUTO threat vector it belongs to, and explains the operational failure sequence that follows.",
+      "LaunchPath identifies 16 critical exposure areas responsible for the majority of new entrant authority failures. These are not random errors — they are predictable, recurring, and preventable. This module identifies each one, maps it to the AUTO threat vector it belongs to, and explains the operational failure sequence that follows.",
     duration: "~20 minutes",
     outcome:
       "Recognize the 16 most common failure patterns in new motor carrier operations and identify which pillar system each one requires to prevent it.",
@@ -113,7 +113,7 @@ export default function Ground0Page() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "2px", marginBottom: "2.5rem" }}>
             {[
               { num: "01", text: "A clear picture of what FMCSA will look for during your New Entrant audit" },
-              { num: "02", text: "Which of the 16 documented failure patterns are most likely to apply to your operation" },
+              { num: "02", text: "Which of LaunchPath's 16 critical exposure areas are most likely to apply to your operation" },
               { num: "03", text: "An honest read on whether your authority window is being used or wasted" },
               { num: "04", text: "The decision: build the system now, or build it under pressure later" },
             ].map((item) => (
@@ -147,7 +147,7 @@ export default function Ground0Page() {
                 fontFamily: "'Inter',sans-serif", fontSize: "0.924rem",
                 color: "rgba(255,255,255,0.80)", lineHeight: 1.8, margin: 0,
               }}>
-                If Vince determines LP-COH-002 is appropriate for your operation, you will receive an admission decision within 24–48 hours. Cohort investment, timeline, and onboarding materials are provided at that point. If the timing or fit is off, Vince will tell you directly — and point you to the resource that addresses your current exposure.
+                If Vince determines the LaunchPath Standard is appropriate for your operation, you will receive an admission decision within 24–48 hours. Cohort investment, timeline, and onboarding materials are provided at that point. If the timing or fit is off, Vince will tell you directly — and point you to the resource that addresses your current exposure.
               </p>
             </div>
 

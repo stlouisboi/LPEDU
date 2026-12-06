@@ -16,7 +16,7 @@ export default function AnnouncementBar() {
           style={{ width: 8, height: 8, borderRadius: '50%', background: '#059669', display: 'inline-block', animation: 'lp-pulse 2s infinite' }}
         />
         <span data-testid="announcement-bar-message">
-          LP-COH-002 &nbsp;·&nbsp; Next Cohort Begins July 6, 2026 &nbsp;·&nbsp; Limited to 12 Motor Carriers
+          LaunchPath Standard &nbsp;·&nbsp; Enrollment Open &nbsp;·&nbsp; Now Accepting Qualified Carriers
         </span>
       </p>
     </div>

@@ -106,7 +106,7 @@ export default function HowItWorksSection({ handleAuthorize, checkoutLoading }) 
           The Station Custodian is not a coach. Not a consultant. Not an AI check.
         </p>
         <p style={{ ...serif, fontSize: 17, color: T.white, lineHeight: 1.7, marginBottom: 20 }}>
-          The Station Custodian is <strong>Vince Lawrence</strong> — 25+ years in safety, compliance, and operations.
+          The Station Custodian is <strong>Vince Lawrence</strong> — 25+ years in workplace safety and OSHA regulatory compliance, with motor carrier compliance and FMCSA implementation expertise.
           He reviews your actual files against the same criteria an FMCSA investigator uses during a New Entrant audit.
           He finds the gap before the investigator does.
         </p>

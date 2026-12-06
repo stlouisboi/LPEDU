@@ -62,7 +62,7 @@ function Hero({ scrollToAdmission, seatsRemaining }) {
         </p>
 
         <div className="trust-anchors" style={{ display: "flex", gap: 28, marginBottom: 40, flexWrap: "wrap" }}>
-          {["Verified against 49 CFR", "Built on federal audit criteria", "12 carriers maximum per cohort"].map((t, i) => (
+          {["Verified against 49 CFR", "Built on federal audit criteria", "Selective admission"].map((t, i) => (
             <div key={i} style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <div style={{ width: 4, height: 4, background: T.gold, transform: "rotate(45deg)", flexShrink: 0 }} />
               <span style={{ ...mono, fontSize: 11, color: T.fog, letterSpacing: "0.08em" }}>{t}</span>
@@ -93,7 +93,7 @@ function Hero({ scrollToAdmission, seatsRemaining }) {
                 {seatsRemaining} OF 12 SEATS REMAINING
               </span>
               {seatsRemaining <= 3 && (
-                <span style={{ ...mono, fontSize: 10, color: T.fog, marginLeft: 12 }}>· FIRST COHORT CLOSING</span>
+                <span style={{ ...mono, fontSize: 10, color: T.fog, marginLeft: 12 }}>· ENROLLMENT OPEN</span>
               )}
             </div>
           </div>

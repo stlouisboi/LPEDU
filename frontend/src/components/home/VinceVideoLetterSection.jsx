@@ -44,11 +44,11 @@ export default function VinceVideoLetterSection({ videoUrl }) {
                       <div>
                         <div style={{ ...mono, fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C8A96E', marginBottom: '1rem' }}>LP-VID-001 · Director's Briefing</div>
                         <p style={{ fontFamily: 'Instrument Sans, sans-serif', fontSize: '0.85rem', color: 'rgba(250,248,244,0.75)', lineHeight: 1.7, marginBottom: '1.25rem', maxWidth: 400 }}>
-                          Recording in production — available before LP-COH-002 opens. In the briefing, Vince covers:
+                          Recording in production — available before enrollment opens. In the briefing, Vince covers:
                         </p>
                         <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.5rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                           {[
-                            'Why most new carriers fail the New Entrant audit inside 18 months',
+                            'Why a significant percentage of new carriers face audit challenges in the New Entrant period',
                             'What the FMCSA investigator is looking for when they open your file',
                             'How the LaunchPath Standard closes the gap between operations and documentation',
                             'What the Ground 0 Briefing covers and what to expect',

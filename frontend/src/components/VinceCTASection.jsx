@@ -108,7 +108,7 @@ export default function VinceCTASection() {
             lineHeight: 1.8,
             marginBottom: "0.625rem",
           }}>
-            25 years in safety, compliance, and manufacturing operations. U.S. Navy veteran. OSHA certified.
+            25+ years in workplace safety and OSHA regulatory compliance. Motor carrier compliance and FMCSA implementation. U.S. Navy veteran.
           </p>
           <p style={{
             fontFamily: "'Inter', sans-serif",

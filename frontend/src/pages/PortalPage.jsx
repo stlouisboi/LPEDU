@@ -757,7 +757,7 @@ export default function PortalPage() {
                 Placement Request Confirmed.
               </h2>
               <p style={{ fontSize: "1rem", color: "rgba(255,255,255,0.87)", lineHeight: 1.8, marginBottom: "2rem" }}>
-                Your cohort placement request has been received. You will receive a confirmation
+                Your admission request has been received. You will receive a confirmation
                 and next steps within 24 hours.
               </p>
               <div style={{ height: 2, background: "#d4900a", margin: "2rem 0" }} />

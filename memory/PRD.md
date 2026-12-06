@@ -42,7 +42,30 @@ Core requirements:
 
 ## WHAT'S BEEN IMPLEMENTED
 
-### Phase 127: P1 Urgency Signals + Audit Window Widget (June 2026)
+### Phase 128: P1–P3 Content & Copy Overhaul (December 2026)
+**Priority 1A — Evergreen Enrollment Language (all scarcity removed):**
+- `AnnouncementBar.jsx`: Changed to "LAUNCHPATH STANDARD · ENROLLMENT OPEN · NOW ACCEPTING QUALIFIED CARRIERS"
+- `AdmissionPage.jsx`: Removed `seats` state, cohort fill bar, seats-remaining counter. Changed "COHORT ADMISSION" → "ADMISSION PROTOCOL", "FIRST COHORT" → "THE STANDARD", "12 carriers maximum" removed, "12 SEATS / QUARTER" → "SELECTIVE ADMISSION", all "cohort seat" → "enrollment"
+- `PricingSection.jsx`: "FIRST COHORT PRICING · 12 CARRIERS MAX" → "THE STANDARD · SELECTIVE ADMISSION"; cohort date block replaced with evergreen enrollment status block; "cohort start date" → "enrollment date"
+- `CohortCalendarSection.jsx`: Specific dates (July 6/20, Aug 17, Sep 14, 2026) → evergreen (Week 1, Week 2, Week 6, Week 11); "OPEN — 4 SEATS" → "ENROLLMENT OPEN"
+- `CohortMapSection.jsx`: "LP-COH-002 · Opens July 2026 · 12 Carrier Maximum" → "LP-STD-001 · Enrollment Open · Selective Admission"
+- `Ground0BriefingNewPage.jsx`: All LP-COH-002 → "LaunchPath Standard"; seats state/fetch removed; urgency banner removed; seat progress bar replaced with static "ACCEPTING REQUESTS"
+- `FaqSection.jsx`: "Why is the cohort limited to 12 carriers?" → "Why is admission selective?"
+- Cleaned LP-COH-002 from: `HeroSection.jsx`, `HowItWorksSection.jsx`, `AdmissionsCriteriaSection.jsx`, `FooterCTASection.jsx`, `reachData.js`, `AuthorizationPathsSection.jsx`, `FinalCTASection.jsx`, `LaunchPathSalesPage.jsx`, `LaunchPathStandardPage.jsx`, `StandardPage.jsx`, `PortalPage.jsx`, `AdmissionConfirmedPage.jsx`, `NextStepSection.jsx`, `VinceVideoLetterSection.jsx`
+
+**Priority 1B — 16 Deadly Sins Proprietary Reframing:**
+- `SinsPreviewSection.jsx`: "16 Documented Paths to Automatic Audit Failure" → "LaunchPath's 16 Critical Exposure Areas"
+- `HeroSection.jsx`: "FMCSA has 16 automatic failure violations" → "LaunchPath identifies 16 critical exposure areas"
+- `moduleData.js` / `portalData.js`: "16 documented FMCSA violation categories" → "16 critical exposure areas LaunchPath identifies"
+- `CompleteView.jsx`, `Ground0Page.jsx`: Updated "documented FMCSA violation patterns/failure patterns" → "critical exposure areas LaunchPath identifies"
+
+**Priority 2 — AdmissionPage.jsx new sections:**
+- Added "THE OPERATING REALITY" section: Primary stat (33–45% new carriers go inactive w/ FMCSA source), 3 failure patterns (undercapitalization, regulatory non-compliance, poor management), cost comparison ($5,000–$25,000/violation vs $2,500 LaunchPath)
+- Added "WHAT YOU WILL BUILD" section: 8 deliverable cards (D-01 through D-08)
+
+**Priority 3 — Copy corrections:**
+- Credentials separation: `AboutPage.jsx`, `HowItWorksSection.jsx`, `CredibilityStrip.jsx`, `HeroSection.jsx`, `VinceCTASection.jsx`, `VinceQuoteSection.jsx`, `AboutSection.jsx` — all updated to separate "25+ years workplace safety & OSHA regulatory compliance" from "motor carrier compliance & FMCSA implementation expertise"
+- Stat softening: "Why most new carriers fail" → "Why a significant percentage of new carriers face audit challenges"
 - **Dynamic AnnouncementBar**: Fetches `/api/cohort-seats` on mount. When `near_capacity=true`: amber dot, 1s pulse, "COHORT NEARLY FULL — X SEATS REMAIN" text. When `at_capacity=true`: red dot, "AT CAPACITY — Join Waitlist". Default: green dot, seat count suffix. data-testid=announcement-bar verified live.
 - **Ground 0 Urgency Signal**: Seat progress bar turns amber when `near_capacity`. Conditional `data-testid=ground0-urgency-banner` banner with AlertTriangle appears above admission form when `near_capacity=true`. Sidebar pill shows "COHORT NEARLY FULL" treatment.
 - **Portal Audit Window Countdown Widget** (`data-testid=audit-window-widget`): New `GET /api/portal/audit-window` endpoint. Sources `authority_grant_date` from `icp_assessments`. Returns `days_remaining`, `urgency` tier, `pct_elapsed` of 18-month window. Widget renders at top of portal main content with color-coded urgency bar (low=green → moderate=yellow → high=amber → critical=red). Currently showing 91 days remaining (83% elapsed) for test user — amber urgency. Only visible when `has_data=true` (carrier has submitted REACH with `authority_grant_date`).
@@ -483,7 +506,7 @@ Testing: 100% (13/13 backend + all frontend flows) — iteration_90
 
 ### P2 — Medium Priority
 - ~~LP-WEB-001 7-page cluster added to KC index~~ DONE — All 7 pages (P1–P7) now appear in the Articles tab of /knowledge-center. Stat counter updated to "15 Published articles". Pillar page badge applied.
-- ~~Custom branded og:image~~ DONE — og-launchpath.png (sitewide) + og-program.png (/program specific)
+- ~~Custom branded og:image~~ DONE — og-launchpath.png (sitewide, v2 premium dossier Dec 2026) + og-program.png (/program specific)
 - ~~Dynamic payment methods~~ DONE — removed payment_method_types restriction; Apple Pay / Google Pay / Affirm now controlled via Stripe Dashboard
 - ~~ThankYouPage download button timing~~ DONE — background self-heal polling; download button appears within ~5s; email fallback after 60s
 - Email capture / interest form inline in Lesson 0.7 (GO-path lead capture)
@@ -598,6 +621,14 @@ Per the LP-FLOW-001 v1.0 canonical flow document, the following corrections were
 ### Phase 136: DQ File Builder Kit Added as 6th Packet (June 2026)
 - **LP-PKT-DQ (Domain 2)** added to BundleSalesPage PACKETS array as the 2nd card (between New Entrant and Drug & Alcohol). Full content: 18 pages, $127 value, 5 bullets (11-Element DQ File Checklist, Employment Application Template, MVR & PSP Procedures, Medical Certificate Tracking, Annual Review Process Guide).
 - **Domain labels updated** for existing 5 packets: D&A→Domain 3, HOS→Domain 4, Maintenance→Domain 5, Insurance→Domain 6.
+
+
+### Phase 145: Premium OG Image — V1 Dossier (December 2026)
+- Replaced generic sitewide `/public/og-launchpath.png` with new premium institutional OG image
+- Design: dark navy (#0B1828), blueprint grid overlay, "LP-OS-001 · CLASSIFIED PROGRAM BRIEFING" header, "LAUNCHPATH STANDARD" large condensed white heading, gold divider, subtitle "The 90-Day FMCSA Compliance Installation for New Motor Carriers.", stat block (12 SEATS · 90 DAYS · $10,000 VALUE), Carolina-Built circular seal (anchor + NC map + "NAVY VETERAN OWNED") in bottom-right corner, "Kernersville, NC · Navy Veteran Owned" footer
+- `useSEO.js` DEFAULT_IMAGE unchanged — points to same `/og-launchpath.png` filename; no code change required
+- Applies sitewide to all pages without a custom og:image override
+
 - **IMG_PKT updated** — LP-PKT-DQ mapped to `domain2-dq-files.webp`.
 - **LINE_ITEMS updated** — DQ File Builder Kit inserted after LP-PKT-001 in the pricing breakdown table.
 

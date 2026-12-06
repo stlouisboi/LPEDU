@@ -42,7 +42,7 @@ export default function AboutSection() {
               marginBottom: "2.5rem",
               lineHeight: 1.7,
             }}>
-              U.S. Navy Veteran &nbsp;|&nbsp; OSHA Certified &nbsp;|&nbsp; 20+ Yrs Manufacturing Management &amp; Leadership &nbsp;|&nbsp; Founder, LaunchPath EDU
+              U.S. Navy Veteran &nbsp;|&nbsp; OSHA Certified &nbsp;|&nbsp; 25+ Yrs Workplace Safety &amp; OSHA Compliance &nbsp;|&nbsp; Motor Carrier &amp; FMCSA Expertise
             </p>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem", marginBottom: "2.5rem" }}>
@@ -131,7 +131,7 @@ export default function AboutSection() {
                 color: "rgba(250,248,244,0.82)",
                 letterSpacing: "0.06em",
               }}>
-                U.S. Navy · OSHA Certified · 25 Yrs Ops
+                U.S. Navy · OSHA · 25 Yrs Safety &amp; FMCSA
               </p>
             </div>
           </div>

@@ -4,7 +4,7 @@ import { ArrowRight } from "@phosphor-icons/react";
 const MODULE_ROADMAP = [
   { code: "MOD-1", name: "Driver Qualification File", tag: "HARD GATE", tagColor: "rgba(239,68,68,0.75)", desc: "Build the complete, audit-ready DQF for every operating driver" },
   { code: "MOD-2", name: "Authority & Insurance", tag: null, desc: "Install your authority monitoring and insurance continuity systems" },
-  { code: "MOD-3", name: "The 16 Deadly Sins", tag: null, desc: "Map and eliminate the 16 documented FMCSA violation patterns" },
+  { code: "MOD-3", name: "The 16 Deadly Sins", tag: null, desc: "Map and eliminate LaunchPath&apos;s 16 critical exposure areas — the highest-risk violations new carriers face" },
   { code: "MOD-4", name: "Drug & Alcohol Program", tag: null, desc: "Install the federal D&A compliance program and Clearinghouse enrollment" },
   { code: "MOD-5", name: "Hours of Service & Dispatch", tag: null, desc: "Build the HOS compliance framework and dispatch records system" },
   { code: "MOD-6", name: "Integrity Audit", tag: "CREDENTIAL GATE", tagColor: "rgba(212,144,10,0.85)", desc: "Full four-pillar system review — clean audit triggers Verified Registry ID" },

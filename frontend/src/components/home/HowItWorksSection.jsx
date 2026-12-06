@@ -15,7 +15,7 @@ const STEPS = [
   {
     num: '02',
     label: 'Complete the Ground 0 Briefing',
-    body: 'A 20-minute private review with Vince Lawrence. He examines your USDOT compliance telemetry, identifies your highest-risk exposure areas, and determines whether LP-COH-002 is the right fit for your operation. This is not a sales call. Investment details are disclosed here — after your file has been reviewed.',
+    body: 'A 20-minute private review with Vince Lawrence. He examines your USDOT compliance telemetry, identifies your highest-risk exposure areas, and determines whether the LaunchPath Standard is the right fit for your operation. This is not a sales call. Investment details are disclosed here — after your file has been reviewed.',
     status: 'active',
     cta: { label: 'Request Briefing →', href: '/ground-0-briefing' },
   },

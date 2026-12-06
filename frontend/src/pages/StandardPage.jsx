@@ -429,7 +429,7 @@ export default function StandardPage() {
             Ready to Install the System?
           </h2>
           <p style={{ fontFamily: BODY, fontSize: "1rem", color: S400, lineHeight: 1.75, marginBottom: "2.5rem" }}>
-            Admission is reviewed before enrollment is confirmed. The LaunchPath Standard is limited to 12 carriers per cohort.
+            Admission is reviewed before enrollment is confirmed. Each request is reviewed individually.
           </p>
           <div style={{ maxWidth: 400, margin: "0 auto" }}>
             <Link
@@ -440,7 +440,7 @@ export default function StandardPage() {
               REQUEST ADMISSION →
             </Link>
             <p style={{ fontFamily: MONO, fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", color: S500, marginTop: "0.625rem" }}>
-              NO PAYMENT AT THIS STEP · FIRST COHORT · 12 CARRIERS MAX
+              NO PAYMENT AT THIS STEP · THE STANDARD · SELECTIVE ADMISSION
             </p>
           </div>
         </div>

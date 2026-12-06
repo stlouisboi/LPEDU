@@ -44,8 +44,8 @@ const EXCLUSIONS = [
 
 const CREDENTIALS = [
   { val: 'U.S. Navy', label: 'Veteran' },
-  { val: 'OSHA 30', label: 'OSHA 30-Hour Certified' },
-  { val: '25+ Years', label: 'Safety & Compliance Systems' },
+  { val: '25+ Yrs', label: 'Workplace Safety & OSHA Regulatory Compliance' },
+  { val: 'Motor Carrier', label: 'FMCSA Implementation & New Entrant Expertise' },
   { val: 'SAHC-NC', label: 'Safety & Health Council of North Carolina — Member' },
 ];
 
@@ -129,7 +129,7 @@ export default function AboutPage() {
             </div>
 
             <p style={{ ...sans, fontSize: '0.78rem', fontStyle: 'italic', color: 'rgba(45,55,72,0.45)', lineHeight: 1.65, marginTop: '0.875rem', paddingLeft: 2 }}>
-              "OSHA and FMCSA operate from the same foundation — industries that won't self-regulate require documented systems and audit consequence. That is the credential."
+              "OSHA and FMCSA operate from the same regulatory philosophy — industries that will not self-regulate require documented systems and audit consequence. These are different domains: 25+ years of workplace safety and OSHA compliance on one hand, and motor carrier compliance and FMCSA implementation expertise on the other. Both are part of what LaunchPath is built from."
             </p>
           </div>
         </div>
@@ -148,7 +148,7 @@ export default function AboutPage() {
               'I did not come from trucking. I came from 25 years of building and leading operational systems in manufacturing and safety environments — where documented processes were the difference between a compliant operation and a costly one, and where leadership meant being accountable for systems other people ran.',
               'When I looked at what new motor carriers were operating without in their first 90 days, I recognized the same failure pattern I had watched surface on the plant floor. Not ignorance. Not laziness. The absence of a system. LaunchPath is built from that pattern recognition. The names are different. The failure modes are not.',
               'In trucking, those same missing systems show up as failed New Entrant Safety Audits, revoked authority, and small carriers running out of cash while fixed costs keep burning.',
-              'The Navy runs on documented procedure. Manufacturing and safety operations at the leadership level run on system accountability. OSHA 30-Hour certification is not a trucking credential — it is a regulatory philosophy credential. FMCSA and OSHA operate from the same foundation: industries that will not self-regulate require documented systems, audit mechanisms, and consequence structures. That is the environment I built systems in for two decades. That is the background LaunchPath is built from.',
+              'The Navy runs on documented procedure. Manufacturing and safety operations at the leadership level run on system accountability. OSHA 30-Hour certification represents regulatory philosophy — not trucking-specific expertise. Motor carrier compliance expertise comes from direct engagement with FMCSA standards, new entrant requirements, and the operational failures that end authorities. These are different domains. Both are part of the system LaunchPath is built from.',
             ].map((para, i) => (
               <p key={i} style={{ ...sans, fontSize: '1.05rem', color: 'rgba(250,248,244,0.72)', lineHeight: 1.9 }}>{para}</p>
             ))}

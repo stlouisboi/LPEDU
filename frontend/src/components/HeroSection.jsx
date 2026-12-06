@@ -256,7 +256,7 @@ export default function HeroSection() {
               transition: "opacity 0.6s ease 0.15s, transform 0.6s ease 0.15s",
             }}
           >
-            FMCSA has 16 automatic failure violations that can end your authority in a single audit — and that audit can arrive within 90 days of receiving your operating authority. LP-OS is a sequenced compliance implementation system for 1–20-truck carriers that closes those failure points from Day 1, before the inspector opens your file.
+            LaunchPath identifies 16 critical exposure areas that can end your authority in a single audit — and that audit can arrive within 90 days of receiving your operating authority. LP-OS is a sequenced compliance implementation system for 1–20-truck carriers that closes those exposure points from Day 1, before the inspector opens your file.
           </p>
 
           {/* Problem bullets — LP-WEB-012 */}
@@ -270,7 +270,7 @@ export default function HeroSection() {
             }}
           >
             {[
-              "16 automatic failure violations can end your authority with a single hit — drug and alcohol, driver qualification, insurance, or maintenance.",
+              "16 critical exposure areas — drug and alcohol, driver qualification, insurance, maintenance, and more — can end your authority with a single unresolved deficiency.",
               "New-entrant audits are required within your first year; some carriers receive the audit call within 90 days of authority.",
               "CSA scores and roadside violations don't stay on the safety side. They reach your insurance premiums and can make you uninsurable.",
             ].map((line, i) => (
@@ -338,7 +338,7 @@ export default function HeroSection() {
 
             {/* Trust line */}
             <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.762rem", color: "rgba(250,248,244,0.82)", lineHeight: 1.65, margin: "4px 0 0", maxWidth: 480 }}>
-              25+ years in safety and compliance implementation. U.S. Navy veteran. OSHA 30-Hour certified. Built for carriers who answer to the work, not the pitch.
+              25+ years in workplace safety and OSHA regulatory compliance. Motor carrier compliance and FMCSA implementation expertise. U.S. Navy veteran. Built for carriers who answer to the work, not the pitch.
             </p>
 
             {/* Secondary CTA */}

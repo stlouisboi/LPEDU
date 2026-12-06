@@ -15,7 +15,7 @@ const STAGES = [
   {
     step: "03",
     name: "Admission Decision",
-    desc: "GO carriers request cohort placement. Not all applicants are admitted.",
+    desc: "GO carriers request admission. Not all applicants are admitted.",
   },
   {
     step: "04",

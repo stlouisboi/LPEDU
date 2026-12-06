@@ -30,7 +30,7 @@ export default function AuthorizationPathsSection({ admissionRef, handleAuthoriz
                 {checkoutLoading ? "PROCESSING..." : "AUTHORIZE FULL SYSTEM → $2,500"}
               </CTAButton>
             </div>
-            <p style={{ ...mono, fontSize: 10, color: T.fog, textAlign: "center", marginTop: 10 }}>12 carriers maximum per cohort</p>
+            <p style={{ ...mono, fontSize: 10, color: T.fog, textAlign: "center", marginTop: 10 }}>Selective admission</p>
           </div>
 
           <div style={{ flex: 1, background: T.navyCard, border: `1px solid ${T.navyBorder}`, padding: "36px 32px" }}>

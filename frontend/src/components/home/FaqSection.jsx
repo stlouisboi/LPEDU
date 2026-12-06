@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 
 const FAQS = [
-  { q: 'What is the LaunchPath Standard cohort?', a: 'A 90-day, 12-carrier guided implementation program where safety director Vince Lawrence personally reviews your compliance files at five critical checkpoints.' },
-  { q: 'Why is the cohort limited to 12 carriers?', a: 'Because Vince manually audits every file. A larger cohort would compromise the quality of the review. This is not a video course.' },
+  { q: 'What is the LaunchPath Standard?', a: 'A 90-day guided compliance implementation program where safety director Vince Lawrence personally reviews your compliance files at five critical checkpoints.' },
+  { q: 'Why is admission selective?', a: 'Because Vince manually audits every file. The quality of the review depends on individual attention. This is not a video course — it is a verified implementation.' },
   { q: 'What does "manual file review" mean?', a: 'Vince reviews your actual driver qualification files, drug and alcohol records, hours-of-service logs, and equipment maintenance files — not a template checklist.' },
   { q: 'What is the Verified Registry ID?', a: 'A physical credential mailed to every carrier who completes the 90-day program and passes the Week 11 Integrity Audit. It documents that your compliance system was built and verified by a certified safety professional.' },
   { q: 'What happens if I have compliance gaps going in?', a: 'That is exactly what the program is designed to address. The Orientation audit identifies every gap. The 90-day timeline is structured to close them before an investigator arrives.' },
-  { q: 'Is this the same as hiring a compliance consultant?', a: 'No. A consultant does your compliance for you. LaunchPath builds the system so your team can maintain it independently after the cohort ends.' },
-  { q: 'What is the Ground Zero Briefing?', a: 'A private 20-minute call with Vince to review your USDOT telemetry, identify your highest-risk exposure areas, and determine if LP-COH-002 is the right fit.' },
+  { q: 'Is this the same as hiring a compliance consultant?', a: 'No. A consultant does your compliance for you. LaunchPath builds the system so your team can maintain it independently after the program ends.' },
+  { q: 'What is the Ground Zero Briefing?', a: 'A private 20-minute call with Vince to review your USDOT telemetry, identify your highest-risk exposure areas, and determine if the LaunchPath Standard is the right fit.' },
   { q: 'How do I find out about investment and enrollment?', a: 'Investment details are disclosed during the Ground Zero Briefing, after Vince reviews your USDOT registry data. Request your briefing to begin the process.' },
 ];
 

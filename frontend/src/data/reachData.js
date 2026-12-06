@@ -103,13 +103,13 @@ export const RESULT_CONFIG = {
     rgb: "34,197,94",
     headline: "The conditions to survive are there.",
     bullets: [
-      "Your diagnostic is complete. Based on your responses, your operation qualifies for LP-COH-002 review.",
+      "Your diagnostic is complete. Based on your responses, your operation qualifies for LaunchPath Standard review.",
       "The next step is Ground 0 — a free module that maps your compliance exposure across all four pillars before you make any commitment.",
       "Access Ground 0 below. No payment at this step.",
     ],
     cta: "Access Ground 0 — Free",
     ctaHref: "/ground-0-briefing",
-    sub: "Your foundation is structurally sound. Your operation qualifies for LP-COH-002 review. The next step is Ground 0.",
+    sub: "Your foundation is structurally sound. Your operation qualifies for LaunchPath Standard review. The next step is Ground 0.",
   },
   WAIT: {
     label: "REACH RESULT: WAIT",

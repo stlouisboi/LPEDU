@@ -144,7 +144,7 @@ export const MODULE_3_DATA = {
   id: "module-3",
   code: "MOD-3",
   title: "The 16 Deadly Sins",
-  description: "The Exposure & Refuge framework. Each of the 16 documented FMCSA violation categories is presented as an exposure with a corresponding refuge — the system you install to prevent it permanently.",
+  description: "The Exposure & Refuge framework. Each of the 16 critical exposure areas LaunchPath identifies is presented as an exposure with a corresponding refuge — the system you install to prevent it permanently.",
   totalDuration: "~115 min",
   lessonCount: 12,
   gateLesson: null,

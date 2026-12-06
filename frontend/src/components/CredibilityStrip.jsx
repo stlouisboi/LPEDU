@@ -169,7 +169,7 @@ export default function CredibilityStrip() {
 
             {/* Mid Version founder copy */}
             <p style={{ fontFamily: SANS, fontSize: "1rem", color: "rgba(245,245,245,0.72)", lineHeight: 1.85, margin: "0 0 2rem", maxWidth: 520 }}>
-              LaunchPath was built by Vince Lawrence, a U.S. Navy veteran and OSHA-certified safety professional with 25+ years in leadership, safety-based operations, and regulated environments. The system was built from real exposure to how operations break when structure comes late and controls stay weak.
+              LaunchPath was built by Vince Lawrence, a U.S. Navy veteran with 25+ years in workplace safety and OSHA regulatory compliance, and motor carrier compliance and FMCSA implementation expertise. The system was built from real exposure to how operations break when structure comes late and controls stay weak.
             </p>
 
             {/* Credential grid — 2×2 */}

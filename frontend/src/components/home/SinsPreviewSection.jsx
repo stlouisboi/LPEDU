@@ -13,9 +13,9 @@ export default function SinsPreviewSection() {
   return (
     <section style={{ background: '#1C2B3A', padding: 'clamp(4rem,7vw,6rem) 1.5rem' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-        <p style={{ ...mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#C8A96E', marginBottom: '0.75rem' }}>Compliance Threat Taxonomy</p>
+        <p style={{ ...mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#C8A96E', marginBottom: '0.75rem' }}>LaunchPath Proprietary Framework</p>
         <h2 style={{ ...serif, fontWeight: 700, fontSize: 'clamp(1.6rem,3vw,2.5rem)', color: '#FAF8F4', marginBottom: '3rem', maxWidth: 600 }}>
-          16 Documented Paths to Automatic Audit Failure
+          LaunchPath&rsquo;s 16 Critical Exposure Areas
         </h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1px', background: 'rgba(250,248,244,0.08)', marginBottom: '2.5rem' }} className="lp-three-col">
           {SINS.map((s, i) => (

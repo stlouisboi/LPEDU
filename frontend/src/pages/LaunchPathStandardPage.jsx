@@ -225,7 +225,7 @@ export default function LaunchPathStandardPage() {
             <div style={{ background: "rgba(0,0,0,.3)", border: `1px solid rgba(197,160,89,.2)`, borderTop: `2px solid ${gold}`, padding: "1.75rem", boxShadow: "inset 0 2px 12px rgba(0,0,0,.4)" }}>
               <p style={{ fontFamily: mono, fontSize: ".714rem", fontWeight: 700, letterSpacing: ".18em", textTransform: "uppercase", color: goldDim, marginBottom: "1.25rem" }}>INVESTMENT</p>
               <p style={{ fontFamily: condensed, fontWeight: 700, fontSize: "3.5rem", color: gold, lineHeight: 1, marginBottom: ".25rem", letterSpacing: "-.02em" }}>$2,500</p>
-              <p style={{ fontFamily: mono, fontSize: ".625rem", fontWeight: 700, letterSpacing: ".18em", textTransform: "uppercase", color: "rgba(255,255,255,.35)", marginBottom: ".25rem" }}>FIRST COHORT · 12 CARRIERS MAX</p>
+              <p style={{ fontFamily: mono, fontSize: ".625rem", fontWeight: 700, letterSpacing: ".18em", textTransform: "uppercase", color: "rgba(255,255,255,.35)", marginBottom: ".25rem" }}>THE STANDARD · SELECTIVE ADMISSION</p>
               <p style={{ fontFamily: body, fontSize: ".762rem", color: "rgba(255,255,255,.35)", fontStyle: "italic", marginBottom: "1.5rem" }}>Payment plans available — ask during admission review.</p>
               <div style={{ display: "flex", flexDirection: "column", gap: ".5rem", marginBottom: "1.5rem" }}>
                 {["90-day guided implementation", "10 modules · 72 lessons · 17 hrs", "5 coach verification checkpoints", "Pre-audit simulation — Week 11", "Verified Registry ID (LP-VRF)", "All 5 document system packets", "Operator Portal access"].map((item, i) => (
@@ -543,7 +543,7 @@ export default function LaunchPathStandardPage() {
               { q: "What happens if I don't complete the 90 days?", a: "Enrollment includes 90 days of implementation guidance. Carriers who fall behind can discuss options with the Station Custodian directly. The program is structured — not passive — so consistent participation is expected." },
               { q: "When does the program begin?", a: "After admission is confirmed and payment is received, you'll receive access to Ground 0 and Module 1 within 24 hours. The 90-day implementation clock starts at Module 1 activation." },
               { q: "Can bundle purchasers upgrade to the Standard?", a: "Yes. Bundle purchasers can apply the $499 toward Standard enrollment within 90 days of their bundle purchase. Contact us with your purchase confirmation for upgrade details." },
-              { q: "Is the $2,500 a one-time payment?", a: "Yes. One payment secures your cohort seat and covers the full 90-day program, all five verification checkpoints, the Operator Portal, and the Verified Registry ID at completion. No recurring fees." },
+              { q: "Is the $2,500 a one-time payment?", a: "Yes. One payment secures your enrollment and covers the full 90-day program, all five verification checkpoints, the Operator Portal, and the Verified Registry ID at completion. No recurring fees." },
             ].map((faq, i) => (
               <div key={i} className="std-faq-row">
                 <button className="std-faq-btn" data-testid={`std-faq-${i}`} onClick={() => setOpenFaq(openFaq === i ? null : i)}
@@ -567,7 +567,7 @@ export default function LaunchPathStandardPage() {
             LP-STD-001 | COHORT ENROLLMENT
           </p>
           <p style={{ fontFamily: condensed, fontWeight: 700, fontSize: "clamp(3rem,7vw,5rem)", color: gold, lineHeight: 1, marginBottom: ".25rem", letterSpacing: "-.02em" }}>$2,500</p>
-          <p style={{ fontFamily: mono, fontSize: ".714rem", letterSpacing: ".16em", textTransform: "uppercase", color: "rgba(255,255,255,.35)", marginBottom: "2rem" }}>First cohort pricing · 12 carriers maximum</p>
+          <p style={{ fontFamily: mono, fontSize: ".714rem", letterSpacing: ".16em", textTransform: "uppercase", color: "rgba(255,255,255,.35)", marginBottom: "2rem" }}>LaunchPath Standard &middot; Selective admission</p>
 
           <h2 style={{ fontFamily: condensed, fontWeight: 700, fontSize: "clamp(1.75rem, 4vw, 3rem)", color: "#FFFFFF", lineHeight: 1.1, marginBottom: "1.25rem", letterSpacing: "-0.01em" }}>
             Ready to request admission?

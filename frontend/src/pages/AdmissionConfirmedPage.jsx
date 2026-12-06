@@ -69,7 +69,7 @@ export default function AdmissionConfirmedPage() {
             </h1>
 
             <p style={{ fontSize: "1.075rem", color: "rgba(255,255,255,0.75)", lineHeight: 1.8, marginBottom: "1.25rem", maxWidth: 520, margin: "0 auto 1.25rem" }}>
-              The Station Custodian will be in contact within 24 hours to initiate your onboarding sequence and confirm your cohort start date.
+              The Station Custodian will be in contact within 24 hours to initiate your onboarding sequence and confirm your implementation start date.
             </p>
 
             <p style={{ fontSize: "1rem", color: "rgba(250,248,244,0.85)", lineHeight: 1.8, marginBottom: "3rem", maxWidth: 520, margin: "0 auto 3rem", fontStyle: "italic" }}>

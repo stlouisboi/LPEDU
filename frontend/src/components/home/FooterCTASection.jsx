@@ -4,7 +4,7 @@ export default function FooterCTASection() {
   return (
     <div className="lp-blueprint-light" style={{ background: '#1C2B3A', padding: '6rem 1.5rem', textAlign: 'center' }}>
       <div style={{ maxWidth: 640, margin: '0 auto' }}>
-        <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C8A96E', marginBottom: '1.5rem' }}>LP-COH-002 · JULY 2026</p>
+        <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C8A96E', marginBottom: '1.5rem' }}>LP-STD-001 · ENROLLMENT OPEN</p>
         <h2 style={{ fontFamily: 'Playfair Display, serif', fontWeight: 900, fontSize: 'clamp(2rem,4vw,3rem)', color: '#FAF8F4', lineHeight: 1.15, marginBottom: '1.25rem' }}>
           Your operating authority is either protected or it isn't.
         </h2>

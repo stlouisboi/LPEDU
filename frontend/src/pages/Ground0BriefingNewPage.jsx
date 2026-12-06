@@ -3,7 +3,7 @@ import AnnouncementBar from '../components/home/AnnouncementBar';
 import SiteHeader from '../components/home/SiteHeader';
 import SiteFooter from '../components/home/SiteFooter';
 import { Link } from '../compat/Link';
-import { Shield, Clock, Users, ChevronRight, CheckCircle, AlertTriangle } from 'lucide-react';
+import { Shield, Clock, Users, ChevronRight, CheckCircle } from 'lucide-react';
 
 const mono = { fontFamily: 'JetBrains Mono, monospace' };
 const serif = { fontFamily: 'Playfair Display, serif' };
@@ -47,7 +47,7 @@ const LANE_OPTIONS = [
 const TRUST_ITEMS = [
   { icon: Clock, label: '20-Minute Briefing' },
   { icon: Shield, label: 'No Sales Pitch' },
-  { icon: Users, label: '12 Carriers / Cohort' },
+  { icon: Users, label: 'Selective Admission' },
 ];
 
 function TerminalLine({ step, visible }) {
@@ -192,7 +192,7 @@ function TerminalSection({ onScanComplete, prefillDot, setPrefillDot }) {
           <div style={{ marginTop: '1.5rem', padding: '1.25rem 1.5rem', background: 'rgba(139,115,85,0.08)', border: '1px solid rgba(139,115,85,0.3)', borderLeft: '3px solid #8B7355' }}>
             <p style={{ ...mono, fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#C8A96E', marginBottom: 4 }}>Scan complete — 4 gaps identified</p>
             <p style={{ ...sans, fontSize: '0.9rem', color: 'rgba(250,248,244,0.80)', lineHeight: 1.7, margin: 0 }}>
-              These are the compliance domains every new entrant authority is reviewed against. The Ground Zero Briefing maps your specific exposure — and determines whether LP-COH-002 is the right fit. Complete the admission request below.
+              These are the compliance domains every new entrant authority is reviewed against. The Ground Zero Briefing maps your specific exposure — and determines whether the LaunchPath Standard is the right fit. Complete the admission request below.
             </p>
           </div>
         )}
@@ -251,7 +251,7 @@ function AdmissionForm({ dotPrefill, formVisible }) {
         <p style={{ ...mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#C8A96E', marginBottom: '0.75rem' }}>Request Received</p>
         <h3 style={{ ...serif, fontWeight: 700, fontSize: '1.5rem', color: '#1C2B3A', marginBottom: '1rem' }}>Your admission request has been recorded.</h3>
         <p style={{ ...sans, fontSize: '0.95rem', color: 'rgba(28,43,58,0.80)', lineHeight: 1.8, maxWidth: 480, margin: '0 auto 2rem' }}>
-          Vince reviews every request personally. You will receive a response within 24–48 hours. If LP-COH-002 is a fit, you will be directed to schedule your Ground Zero Briefing.
+          Vince reviews every request personally. You will receive a response within 24–48 hours. If the LaunchPath Standard is a fit, you will be directed to schedule your Ground Zero Briefing.
         </p>
         <p style={{ ...mono, fontSize: 9, letterSpacing: '0.1em', color: '#6B7280' }}>
           Ref: LP-ADM-001 · Status: PENDING REVIEW
@@ -362,13 +362,8 @@ function AdmissionForm({ dotPrefill, formVisible }) {
 export default function Ground0BriefingNewPage() {
   const [scanComplete, setScanComplete] = useState(false);
   const [dotPrefill, setDotPrefill] = useState('');
-  const [seats, setSeats] = useState(null);
   const formRef = useRef(null);
   const API = process.env.REACT_APP_BACKEND_URL;
-
-  useEffect(() => {
-    fetch(`${API}/api/cohort-seats`).then(r => r.json()).then(setSeats).catch(() => {});
-  }, [API]);
 
   const handleScanComplete = () => {
     setScanComplete(true);
@@ -390,7 +385,7 @@ export default function Ground0BriefingNewPage() {
           <div>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, border: '1px solid rgba(28,43,58,0.15)', padding: '0.4rem 0.9rem', marginBottom: '1.75rem' }}>
               <Shield size={10} color="#C8A96E" />
-              <span style={{ ...mono, fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(28,43,58,0.60)' }}>LP-COH-002 · Admission Gate</span>
+              <span style={{ ...mono, fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(28,43,58,0.60)' }}>LP-STD-001 · Admission Gate</span>
             </div>
 
             <h1 style={{ ...serif, fontWeight: 900, fontSize: 'clamp(2.2rem,5vw,3.6rem)', color: '#1C2B3A', lineHeight: 1.1, letterSpacing: '-0.02em', marginBottom: '1.5rem' }}>
@@ -398,7 +393,7 @@ export default function Ground0BriefingNewPage() {
             </h1>
 
             <p style={{ ...sans, fontSize: '1.05rem', color: 'rgba(28,43,58,0.80)', lineHeight: 1.85, marginBottom: '1.75rem', maxWidth: 520 }}>
-              A 20-minute private review with Vince Lawrence. He will examine your USDOT compliance telemetry, identify your highest-risk exposure areas, and tell you directly whether LP-COH-002 is the right fit for your operation.
+              A 20-minute private review with Vince Lawrence. He will examine your USDOT compliance telemetry, identify your highest-risk exposure areas, and tell you directly whether the LaunchPath Standard is the right fit for your operation.
             </p>
 
             <p style={{ ...sans, fontSize: '0.95rem', color: 'rgba(28,43,58,0.72)', lineHeight: 1.75, maxWidth: 500 }}>
@@ -421,7 +416,7 @@ export default function Ground0BriefingNewPage() {
             {[
               'Your USDOT telemetry review — what the registry shows about your authority',
               'Your compliance exposure profile across five domains',
-              'Whether your timeline aligns with LP-COH-002',
+              'Whether your timeline aligns with the LaunchPath Standard',
               'What the 90-day implementation requires from you',
               'Whether admission is appropriate or premature',
             ].map((item, i) => (
@@ -431,28 +426,9 @@ export default function Ground0BriefingNewPage() {
               </div>
             ))}
             <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(28,43,58,0.1)' }}>
-              <p style={{ ...mono, fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#6B7280', marginBottom: '0.5rem' }}>Cohort Status · LP-COH-002</p>
-              {seats ? (
-                <>
-                  <p style={{ ...mono, fontSize: 12, fontWeight: 700, color: seats.near_capacity ? '#B45309' : '#1C2B3A', letterSpacing: '0.06em', marginBottom: '0.6rem' }}>
-                    {seats.taken} OF {seats.total} SEATS FILLED
-                  </p>
-                  <div style={{ height: 4, background: 'rgba(28,43,58,0.1)', marginBottom: '0.5rem' }}>
-                    <div style={{ height: '100%', background: seats.near_capacity ? '#F59E0B' : '#C8A96E', width: `${Math.min(100, (seats.taken / seats.total) * 100)}%`, transition: 'width 0.6s ease' }} />
-                  </div>
-                  {seats.near_capacity ? (
-                    <div style={{ background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.25)', padding: '8px 12px', marginTop: '0.5rem' }}>
-                      <p style={{ ...mono, fontSize: 9, letterSpacing: '0.10em', textTransform: 'uppercase', color: '#B45309', margin: 0, fontWeight: 700 }}>
-                        COHORT NEARLY FULL — {seats.remaining} SEAT{seats.remaining !== 1 ? 'S' : ''} REMAIN
-                      </p>
-                    </div>
-                  ) : (
-                    <p style={{ ...mono, fontSize: 9, letterSpacing: '0.08em', color: '#6B7280' }}>{seats.remaining} seats remaining</p>
-                  )}
-                </>
-              ) : (
-                <p style={{ ...mono, fontSize: 12, fontWeight: 700, color: '#1C2B3A', letterSpacing: '0.06em' }}>ACCEPTING REQUESTS</p>
-              )}
+              <p style={{ ...mono, fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#6B7280', marginBottom: '0.5rem' }}>Enrollment Status · LP-STD-001</p>
+              <p style={{ ...mono, fontSize: 12, fontWeight: 700, color: '#1C2B3A', letterSpacing: '0.06em' }}>ACCEPTING REQUESTS</p>
+              <p style={{ ...mono, fontSize: 9, letterSpacing: '0.08em', color: '#6B7280', marginTop: '0.3rem' }}>Reviewed individually — not automated</p>
             </div>
           </div>
         </div>
@@ -473,7 +449,7 @@ export default function Ground0BriefingNewPage() {
               After the Briefing
             </p>
             <p style={{ ...sans, fontSize: '0.95rem', color: 'rgba(255,255,255,0.82)', lineHeight: 1.8, margin: 0 }}>
-              If Vince determines LP-COH-002 is appropriate for your operation, you will receive an admission decision within 24–48 hours. Cohort investment, timeline, and onboarding materials are provided at that point. If the timing or fit is off, Vince will tell you directly — and point you to the resource that addresses your current exposure.
+              If Vince determines the LaunchPath Standard is appropriate for your operation, you will receive an admission decision within 24–48 hours. Investment, timeline, and onboarding materials are provided at that point. If the timing or fit is off, Vince will tell you directly — and point you to the resource that addresses your current exposure.
             </p>
           </div>
         </div>
@@ -489,24 +465,6 @@ export default function Ground0BriefingNewPage() {
       {/* ── Admission Form ─────────────────────────────────── */}
       <section ref={formRef} style={{ background: '#FAF8F4', borderTop: '1px solid rgba(28,43,58,0.08)', padding: 'clamp(4rem,7vw,6rem) 1.5rem' }}>
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
-
-          {/* Near-capacity urgency banner — LP-WRK-001 §7.4 */}
-          {seats?.near_capacity && (
-            <div
-              data-testid="ground0-urgency-banner"
-              style={{ background: 'rgba(245,158,11,0.06)', border: '1px solid rgba(245,158,11,0.30)', borderLeft: '3px solid #F59E0B', padding: '14px 20px', marginBottom: '2rem', display: 'flex', alignItems: 'center', gap: 12 }}
-            >
-              <AlertTriangle size={14} color="#B45309" style={{ flexShrink: 0 }} />
-              <div>
-                <p style={{ ...mono, fontSize: 9, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#B45309', margin: '0 0 3px' }}>
-                  COHORT NEARLY FULL — {seats.remaining} SEAT{seats.remaining !== 1 ? 'S' : ''} REMAIN
-                </p>
-                <p style={{ ...sans, fontSize: '0.8rem', color: 'rgba(28,43,58,0.75)', margin: 0 }}>
-                  LP-COH-002 is filling. Briefing requests are reviewed in the order received. Submit yours before the cohort closes.
-                </p>
-              </div>
-            </div>
-          )}
 
           <AdmissionForm dotPrefill={dotPrefill} formVisible={true} />
         </div>
