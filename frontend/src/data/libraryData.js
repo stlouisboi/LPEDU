@@ -123,7 +123,7 @@ export const PRODUCTS = [
     name: "Safety Audit Prep Pack",
     outcome: "The #1 audit-prep and response system for New Entrant Safety Audits.",
     bullets: [
-      "18-month audit window timeline so you know when to be ready, not just what to have.",
+      "New Entrant monitoring timeline; follow your official audit notice for actual dates.",
       "Monthly mock audit and 3-Minute Quick Pulse to stay audit-ready in under 10 minutes a month.",
       "48-Hour Response Sequence, Audit-Ready Grab Folder, and 30-Day Conditional Recovery Sprint.",
     ],

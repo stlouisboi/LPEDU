@@ -41,11 +41,10 @@ export default function PathSelectorGrid({ onBuyBundle, bundleLoading }) {
     },
     {
       id: 4,
-      situation: 'Want it built, verified, and confirmed audit-ready.',
-      sublabel: 'ADMISSION-GATED · BEGINS AT GROUND 0',
-      cta: 'REQUEST GROUND 0 BRIEFING →',
+      situation: 'Want to start with one packet instead of a bundle.',
+      cta: 'VIEW THE NEW ENTRANT PACKET →',
       ctaStyle: 'dark',
-      href: '/ground-0-briefing',
+      href: '/products/new-entrant-packet',
       testid: 'path-ground0-cta',
     },
   ];

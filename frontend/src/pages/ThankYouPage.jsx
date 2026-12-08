@@ -247,11 +247,11 @@ export default function ThankYouPage() {
                 padding: "0.875rem 0",
               }}
             >
-              Your download link has been sent to your email.
+              Check your receipt email for your download link. If it hasn’t arrived, contact support.
             </div>
           )}
           <Link
-            to="/ground-0-briefing"
+            to="/knowledge-center"
             data-testid="thank-you-ground0-btn"
             className="ty-btn"
             style={{
@@ -264,7 +264,7 @@ export default function ThankYouPage() {
               padding: "0.875rem 1.5rem", textDecoration: "none",
             }}
           >
-            START GROUND 0 →
+            BROWSE FREE GUIDES →
           </Link>
           <Link
             to="/compliance-library"

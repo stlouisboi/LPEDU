@@ -11,18 +11,15 @@ import SiteFooter from '../components/home/SiteFooter';
 import LibraryPageHero from '../components/compliance-library/LibraryPageHero';
 import PathSelectorGrid from '../components/compliance-library/PathSelectorGrid';
 import FeaturedProductCard from '../components/compliance-library/FeaturedProductCard';
-import StandardGateCard from '../components/compliance-library/StandardGateCard';
 import StarterBundleCard from '../components/compliance-library/StarterBundleCard';
 import AuditWindowCalculator from '../components/compliance-library/AuditWindowCalculator';
 import LibraryMetricsStrip from '../components/compliance-library/LibraryMetricsStrip';
 import PrePurchaseFAQ from '../components/compliance-library/PrePurchaseFAQ';
 import LeadCaptureRiskMap from '../components/compliance-library/LeadCaptureRiskMap';
 import DomainComponentGrid from '../components/compliance-library/DomainComponentGrid';
-import ComparisonTable from '../components/compliance-library/ComparisonTable';
 import VinceQuoteSection from '../components/compliance-library/VinceQuoteSection';
-import LibraryFooterCTA from '../components/compliance-library/LibraryFooterCTA';
 
-const API = process.env.REACT_APP_BACKEND_URL;
+const API = ""; // Use the existing same-origin Next.js API rewrite.
 
 function useBuy() {
   const [states, setStates] = useState({});
@@ -66,7 +63,6 @@ export default function ComplianceLibraryPage() {
         loading={states['LP-BDL-001']}
         error={errors['LP-BDL-001']}
       />
-      <StandardGateCard />
       <AuditWindowCalculator />
       <LibraryMetricsStrip />
       <PrePurchaseFAQ />
@@ -76,17 +72,12 @@ export default function ComplianceLibraryPage() {
         states={states}
         errors={errors}
       />
-      <ComparisonTable
-        onBuyBundle={() => buy('LP-BDL-001')}
-        bundleLoading={states['LP-BDL-001']}
-      />
       <StarterBundleCard
         onBuy={() => buy('LP-RES-006')}
         loading={states['LP-RES-006']}
         error={errors['LP-RES-006']}
       />
       <VinceQuoteSection />
-      <LibraryFooterCTA />
 
       <SiteFooter />
     </div>

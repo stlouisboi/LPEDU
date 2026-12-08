@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 export default function FooterSection() {
   const PLATFORM = [
-    { label: "LaunchPath Standard", href: "/program" },
+    { label: "Start Here", href: "/" },
     { label: "REACH Diagnostic", href: "/reach-diagnostic" },
     { label: "Compliance Library", href: "/compliance-library" },
   ];

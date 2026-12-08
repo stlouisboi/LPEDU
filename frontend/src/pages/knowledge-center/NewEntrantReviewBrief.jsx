@@ -78,7 +78,7 @@ export default function NewEntrantReviewBrief() {
             FMCSA New Entrant Review:<br />Compliance Areas and What Triggers Action
           </h1>
           <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "1rem", color: "rgba(255,255,255,0.65)", lineHeight: 1.75, maxWidth: 580 }}>
-            The FMCSA New Entrant Review period extends from authority activation through Month 18. Passing your audit does not end FMCSA's oversight — it begins an 18-month monitoring window where compliance patterns and safety events continue to be evaluated.
+            FMCSA describes an 18-month New Entrant monitoring period, with a safety audit within 12 months after beginning operations. Passing the audit does not start a new 18-month window. Keep your records current during and after the program.
           </p>
         <div style={{ marginTop: "1.5rem" }}>
             <ShareButton />

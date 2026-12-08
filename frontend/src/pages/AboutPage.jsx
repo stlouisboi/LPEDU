@@ -274,11 +274,11 @@ export default function AboutPage() {
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
             <Link
-              to="/ground-0-briefing"
+              to="/reach-diagnostic"
               data-testid="about-ground0-cta"
               style={{ display: 'inline-flex', alignItems: 'center', background: '#C8A96E', color: '#FAF8F4', ...mono, fontWeight: 700, fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', padding: '1rem 2.25rem', textDecoration: 'none', borderRadius: 0, whiteSpace: 'nowrap' }}
             >
-              REQUEST GROUND ZERO BRIEFING →
+              TAKE THE FREE READINESS CHECK →
             </Link>
             <Link
               to="/reach-diagnostic"

@@ -14,7 +14,7 @@ const FAQS = [
   },
   {
     q: 'Can I upgrade from the $499 bundle to the Standard later?',
-    a: 'Yes. Bundle purchasers may apply their purchase toward Standard enrollment within 90 days.',
+    a: 'New guided enrollment is paused. If you already bought a bundle and have a prior credit arrangement, contact LaunchPath about that purchase.',
   },
   {
     q: 'What if I already have some documents in place?',

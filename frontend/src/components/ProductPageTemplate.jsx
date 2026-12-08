@@ -7,7 +7,7 @@ import FooterSection from "./FooterSection";
 import FadeIn from "./FadeIn";
 import ShareButton from "./ShareButton";
 
-const API = process.env.REACT_APP_BACKEND_URL;
+const API = ""; // Use the existing same-origin Next.js API rewrite.
 const coral = "#D85A30";
 
 export default function ProductPageTemplate({

@@ -25,6 +25,10 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Keep old marketing links usable while new guided bookings are paused.
+      ...['/program', '/standard', '/launchpath-standard', '/admission'].map(source => ({
+        source, destination: '/ground-0-briefing', permanent: false,
+      })),
       // /sitemap → /sitemap.xml canonical fix
       { source: "/sitemap", destination: "/sitemap.xml", permanent: true },
 

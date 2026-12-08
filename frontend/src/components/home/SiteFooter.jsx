@@ -9,7 +9,7 @@ const NAV_COLS = [
   {
     label: 'PLATFORM',
     links: [
-      { label: 'LaunchPath Standard', href: '/program' },
+      { label: 'Start Here', href: '/' },
       { label: 'REACH Diagnostic', href: '/reach-diagnostic' },
       { label: 'Compliance Library', href: '/compliance-library' },
       { label: 'Portal', href: '/portal' },
@@ -52,14 +52,10 @@ const NAV_COLS = [
 
 export default function SiteFooter() {
   const [isKCArticle, setIsKCArticle] = useState(false);
-  const [currentDate, setCurrentDate] = useState('2026');
 
   useEffect(() => {
     const p = window.location.pathname;
     setIsKCArticle(p.startsWith('/knowledge-center/') && p !== '/knowledge-center');
-    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    const d = new Date();
-    setCurrentDate(`${months[d.getMonth()]} ${d.getFullYear()}`);
   }, []);
 
   const linkBase = {
@@ -122,7 +118,7 @@ export default function SiteFooter() {
               flexShrink: 0,
             }}
           >
-            Request Admission →
+            Free Readiness Check →
           </Link>
         </div>
 
@@ -208,7 +204,7 @@ export default function SiteFooter() {
           {/* Disclaimer */}
           <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 2rem 1.25rem' }}>
             <p style={{ ...mono, fontSize: 9.5, letterSpacing: '0.04em', color: 'rgba(250,248,244,0.28)', lineHeight: 1.75 }}>
-              LaunchPath is an educational program. Content does not constitute legal, tax, financial, or compliance advice. Verify all information with appropriate professionals and regulatory agencies before making business decisions. Current as of {currentDate}. Verified against ecfr.gov.
+              LaunchPath is an independent educational provider, not affiliated with FMCSA. Our resources and credentials do not constitute regulatory approval or legal advice. Verify the requirements that apply to your operation with official sources.
             </p>
           </div>
         </div>

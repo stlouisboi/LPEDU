@@ -60,10 +60,8 @@ During the correction period, your conditional status is visible in FMCSA's SAFE
 You are managing a compliance correction, a potential revenue interruption, and an insurance review simultaneously. This is the operational reality of a conditional rating. It is recoverable — but the carriers who recover cleanly are the ones who respond immediately and completely, not the ones who wait to see if the rating resolves on its own.`,
   },
   {
-    heading: "The 18-Month Maximum",
-    body: `If FMCSA has not conducted a New Entrant Safety Audit within 18 months of your authority activation, they are required to do so. In practice, most audits occur before the 12-month mark. But if yours has not happened by month 12, do not assume you have cleared the requirement. The audit is coming — and arriving at month 16 or 17 with incomplete systems is the same problem as arriving at month 8 unprepared.
-
-Use the full time available to build and maintain your compliance infrastructure. The audit window is not a deadline to prepare for — it is a period during which your systems should already be operational.`,
+    heading: "The audit and monitoring are separate",
+    body: "FMCSA describes a safety audit within 12 months after beginning operations and a separate 18-month New Entrant monitoring period. Do not treat either date as a grace period. Follow any instructions you receive from FMCSA and verify your status with the agency if you are unsure.",
   },
   {
     heading: "The Four Pillars in the New Entrant Context",

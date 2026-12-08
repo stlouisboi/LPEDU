@@ -20,7 +20,7 @@ const CONTENTS = [
     sku: "LP-RES-004",
     label: "AUDIT PREP",
     name: "Safety Audit Prep Pack",
-    desc: "18-month audit window timeline, monthly mock audit protocol, 48-hour response sequence, and 30-day Conditional Recovery Sprint.",
+    desc: "New Entrant monitoring timeline, monthly mock audit protocol, 48-hour response sequence, and 30-day Conditional Recovery Sprint.",
     price: "$169",
   },
   {

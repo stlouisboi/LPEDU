@@ -237,15 +237,15 @@ export default function ToolsIndexPage() {
           <p style={{ fontFamily: sans, fontSize: "0.924rem", color: "rgba(0,34,68,0.5)", lineHeight: 1.7, maxWidth: 460 }}>
             All tools use your actual inputs — no averages, no industry benchmarks. The numbers are yours.
           </p>
-          <Link to="/standards" style={{ fontFamily: sans, fontWeight: 600, fontSize: "0.857rem", color: GOLD, textDecoration: "none" }}>
-            View the LaunchPath Standard →
+          <Link to="/compliance-library" style={{ fontFamily: sans, fontWeight: 600, fontSize: "0.857rem", color: GOLD, textDecoration: "none" }}>
+            Browse self-guided compliance resources →
           </Link>
         </div>
 
         {/* MC Audit Window Calculator — LP-TOOL-005 */}
         <div style={{ marginTop: "3rem", background: NAVY, padding: "2.5rem 2rem", borderTop: `3px solid ${GOLD}` }}>
           <p style={{ fontFamily: mono, fontSize: "0.714rem", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(212,144,10,0.65)", marginBottom: "1.5rem" }}>
-            LP-TOOL-005 · MC AUDIT WINDOW CALCULATOR
+            LP-TOOL-005 · NEW ENTRANT AUDIT TIMING
           </p>
           <MCAuditWindow />
         </div>

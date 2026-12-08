@@ -13,9 +13,9 @@ const DATA = {
   },
   executiveSummary: {
     intent: "This is what an owner must understand before deciding how to build their compliance system.",
-    cohortNote: "System installation happens in sequence through the LaunchPath Standard cohort. Admission requires an Operator Readiness Call.",
+    cohortNote: "Use the self-guided LaunchPath resources to organize your records one area at a time.",
     points: [
-      "FMCSA conducts a mandatory new entrant safety audit within 9–18 months of authority issuance. Missing the audit or failing without a corrective action plan triggers authority revocation.",
+      "FMCSA describes the safety audit as occurring within 12 months after beginning operations. Its 18-month monitoring period is separate. Follow the instructions and deadlines in any agency notice.",
       "The audit examines five compliance domains simultaneously: Driver Qualification, Drug & Alcohol, Hours of Service, Vehicle Maintenance, and Financial Responsibility. One critical failure is sufficient to fail the audit.",
       "Carriers who survive are not the most compliant — they are the most organized. The auditor cannot see what you have. They can only see what you can produce.",
     ],

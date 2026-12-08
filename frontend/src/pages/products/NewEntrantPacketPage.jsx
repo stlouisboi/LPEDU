@@ -10,7 +10,7 @@ const WHO_NOT_FOR = [
 const WHAT_NOT_REPLACES = [
   "Legal counsel for regulatory disputes.",
   "A qualified safety manager for a growing fleet.",
-  "The LaunchPath Standard for carriers who want guided implementation with professional oversight.",
+  "An FMCSA safety audit, legal advice, or a personal review of your files."
 ];
 
 export default function NewEntrantPacketPage() {
@@ -20,15 +20,15 @@ export default function NewEntrantPacketPage() {
     <ProductPageTemplate
       label="LP-PKT-001 | NEW ENTRANT COMPLIANCE PACKET"
       title="New Entrant Compliance Packet"
-      subtitle="FMCSA New-Authority Operating Standard — Document System"
+      subtitle="Self-guided checklists and a folder map for new carriers"
       seoTitle="FMCSA New Entrant Compliance Kit for New Motor Carriers | LaunchPath EDU"
-      seoDescription="Pass your FMCSA New Entrant Safety Audit. This packet covers the 6-domain document system every new motor carrier needs built before the 18-month audit window closes. One-time $109."
+      seoDescription="Organize your carrier records with LaunchPath’s self-guided New Entrant Compliance Packet. One-time $139; no personal review or audit result promised."
       price="$139"
       sku="LP-PKT-001"
       image="/images/products/domain1-new-entrant.webp"
       tagline="The document system for new FMCSA motor carrier authorities — from first filing through the New Entrant Safety Audit."
       positioning={[
-        "This is not an audit prep kit. It is a document system — built to install a functional compliance infrastructure in a new carrier operation before the first audit notice arrives.",
+        "Use the checklists and folder map to organize your records before an audit notice arrives. Work through them at your own pace; no personal review or filings are included.",
         "The New Entrant Compliance Packet covers the single most critical compliance domain for any carrier in the 18-month FMCSA New Entrant Safety Assurance Program: authority identity, pre-launch filings, and audit-ready record organization.",
       ]}
       whatsInside={[
@@ -52,6 +52,7 @@ export default function NewEntrantPacketPage() {
       nextStepHref="/standards/dq-file-builder"
       nextStepLabel="Domain 2 · DQ File Builder — $129 →"
       domainStep={1}
+      standardInclusion={false}
     >
       {/* What This Replaces — closing note */}
       <FadeIn delay={165}>
@@ -157,7 +158,7 @@ export default function NewEntrantPacketPage() {
             fontFamily: "'Inter', sans-serif", fontSize: "1rem",
             color: "rgba(255,255,255,0.88)", lineHeight: 1.75,
           }}>
-            If you have received an audit notice or failed your New Entrant Safety Audit, this packet applies to you. The window to correct deficiencies is narrow. Start with the audit prep checklist on page 5.
+            If you have an audit notice or corrective-action deadline, follow the instructions and dates in that notice. You can use this packet to organize records, but it does not replace the notice or advice about your specific case.
           </p>
         </div>
       </FadeIn>

@@ -26,7 +26,7 @@ export default function SafetyAuditPrepPage() {
       image="/images/products/tool-audit-prep.webp"
       ctaLabel="GET THE PREP PACK — $169 →"
       valuePoints={[
-        "18-month audit window timeline — know when to be ready, not just what to have.",
+        "New Entrant monitoring and safety-audit timeline. Use any official notice for your actual dates.",
         "Monthly mock audit + 3-Minute Quick Pulse — audit-ready in under 10 minutes a month.",
         "48-Hour Response Sequence and 30-Day Conditional Recovery Sprint — built for the notice that's already arrived.",
       ]}
@@ -36,7 +36,7 @@ export default function SafetyAuditPrepPage() {
         "The Safety Audit Prep Pack covers the full audit lifecycle: what to have in place before a notice arrives, what to pull in the first 48 hours after one does, and what to do in the 30 days following a Conditional rating.",
       ]}
       whatsInside={[
-        "18-Month Audit Window Timeline — A visual and written breakdown of the FMCSA New Entrant Safety Assurance Program timeline, so you know when audit exposure is highest and what to have ready at each stage.",
+        "New Entrant Monitoring Timeline — A visual and written breakdown of the FMCSA New Entrant Safety Assurance Program timeline, so you know when audit exposure is highest and what to have ready at each stage.",
         "Monthly Mock Audit Protocol — A structured self-review process you can run in under 10 minutes each month. Includes the 3-Minute Quick Pulse for rapid compliance pulse-checks between full reviews.",
         "48-Hour Response Sequence — The hour-by-hour response plan for the 48 hours after an audit notice arrives. Document pull list, contact checklist, and immediate action steps organized so nothing gets missed under pressure.",
         "Audit-Ready Grab Folder Architecture — The pre-organized folder structure for the documents auditors request most frequently. Set it up once and it's ready when the notice comes.",

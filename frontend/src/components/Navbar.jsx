@@ -13,7 +13,7 @@ function InitScan() {
 }
 
 const FRAMEWORK_LINKS = [
-  { label: "LaunchPath Standard", href: "/program" },
+  { label: "Start Here", href: "/" },
   { label: "Compliance Library", href: "/compliance-library" },
   { label: "Knowledge Center", href: "/knowledge-center" },
   {

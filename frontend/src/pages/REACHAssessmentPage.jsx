@@ -4,36 +4,26 @@ import AnnouncementBar from "../components/home/AnnouncementBar";
 import SiteHeader from "../components/home/SiteHeader";
 import SiteFooter from "../components/home/SiteFooter";
 import { REACHTeaserSection } from "../components/REACHTeaserSection";
-import { CATEGORIES, QUESTIONS, CATEGORY_INSIGHTS, RESULT_CONFIG, CATEGORY_GAP_CONFIG, getFlaggedNames } from "../data/reachData";
+import { CATEGORIES, QUESTIONS, CATEGORY_INSIGHTS, RESULT_CONFIG } from "../data/reachData";
 import CategoryBreakdown from "../components/reach/CategoryBreakdown";
 import ResultCTAs from "../components/reach/ResultCTAs";
 import RiskMap from "../components/reach/RiskMap";
 
 // ── Main Page ─────────────────────────────────────────────
 export default function REACHAssessmentPage() {
-  const [phase, setPhase] = useState("intro"); // intro|questions|open|insight|analyzing|results|confirmed
+  const [phase, setPhase] = useState("intro"); // intro|questions|insight|analyzing|results
   const [currentQ, setCurrentQ] = useState(0);
   const [answers, setAnswers] = useState([]);
   const [selected, setSelected] = useState(null); // brief highlight before advance
   const [insightIdx, setInsightIdx] = useState(null);
-  const [openAnswer, setOpenAnswer] = useState("");
   const [result, setResult] = useState(null);
   const [scores, setScores] = useState(null);
   const [analyzedCats, setAnalyzedCats] = useState(0);
   const [email, setEmail] = useState("");
   const [firstName, setFirstName] = useState("");
   const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [emailStatus, setEmailStatus] = useState(null);
   const [animateMap, setAnimateMap] = useState(false);
-
-  // LP-WRK-001 §7.1 — ICP Profile fields
-  const [profileStep, setProfileStep] = useState(0);          // 0-3
-  const [authorityGrantDate, setAuthorityGrantDate] = useState("");
-  const [fleetSize, setFleetSize] = useState("");
-  const [fileState, setFileState] = useState("");
-  const [decisionAuthority, setDecisionAuthority] = useState("");
-
-  const API = process.env.REACT_APP_BACKEND_URL;
 
   // Analyzing animation
   useEffect(() => {
@@ -75,10 +65,12 @@ export default function REACHAssessmentPage() {
       const insight = CATEGORY_INSIGHTS[catIdx];
 
       if (qIdx === 13) {
-        // Last scored question — show open text
+        const computed = calcScores(newAnswers);
         setAnswers(newAnswers);
-        setCurrentQ(14);
-        setPhase("open");
+        setScores(computed);
+        setResult(computed.outcome);
+        setAnalyzedCats(0);
+        setPhase("analyzing");
       } else if (isLastInCategory && insight) {
         setAnswers(newAnswers);
         setInsightIdx(catIdx);
@@ -95,70 +87,26 @@ export default function REACHAssessmentPage() {
     }, 350);
   };
 
-  const handleOpenSubmit = () => {
-    const computed = calcScores(answers);
-    setScores(computed);
-    setResult(computed.outcome);
-    setPhase("profile");   // LP-WRK-001 §7.1 — capture ICP fields before analyzing
-    setProfileStep(0);
-  };
-
-  const handleProfileComplete = () => {
-    setPhase("analyzing");
-    setAnalyzedCats(0);
-  };
-
   const handleEmailSubmit = async (e) => {
     e.preventDefault();
-    if (!email) return;
+    if (!email || loading || emailStatus === "success") return;
     setLoading(true);
+    setEmailStatus(null);
     try {
-      await fetch(`${API}/api/reach`, {
+      const res = await fetch("/api/reach", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email,
-          first_name: firstName,
-          result,
-          total_score: scores.total,
+          email, first_name: firstName, result, total_score: scores.total,
           category_scores: { r: scores.r, e: scores.e, a: scores.a, c: scores.c, h: scores.h },
-          open_response: openAnswer,
-          // LP-WRK-001 §7.1 — ICP qualification fields
-          authority_grant_date: authorityGrantDate || null,
-          fleet_size: fleetSize || null,
-          file_state: fileState || null,
-          decision_authority: decisionAuthority || null,
         }),
       });
-      // For WAIT/NO-GO: also register in the REACH waitlist
-      if (result === "WAIT" || result === "NO-GO") {
-        const sourceTag = result === "WAIT" ? "reach_wait_capture" : "reach_nogo_capture";
-        await fetch(`${API}/api/ground0/waitlist`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email,
-            first_name: firstName,
-            status: result,
-            source_tag: sourceTag,
-            completion_date: new Date().toISOString().slice(0, 10),
-            reach_resources: scores.r >= 7 ? "PASS" : "FAIL",
-            reach_experience: scores.e >= 7 ? "PASS" : "FAIL",
-            reach_authority: scores.a >= 7 ? "PASS" : "FAIL",
-            reach_commitment: scores.c >= 7 ? "PASS" : "FAIL",
-            reach_discipline: scores.h >= 5 ? "PASS" : "FAIL",
-            gaps_remaining: [scores.r < 7, scores.e < 7, scores.a < 7, scores.c < 7, scores.h < 5].filter(Boolean).length,
-          }),
-        }).catch(() => {});
-      }
-    } catch { /* still confirm */ }
-    setLoading(false);
-    setSubmitted(true);
-    // Redirect WAIT/NO-GO users to their REACH holding page
-    if (result === "WAIT") {
-      setTimeout(() => { window.location.href = "/resources/reach-wait"; }, 1400);
-    } else if (result === "NO-GO") {
-      setTimeout(() => { window.location.href = "/resources/reach-nogo"; }, 1400);
+      if (!res.ok) throw new Error("Request failed");
+      setEmailStatus("success");
+    } catch {
+      setEmailStatus("error");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -199,19 +147,19 @@ export default function REACHAssessmentPage() {
             flexWrap: "wrap", gap: "0.5rem",
           }}>
             <p style={{ fontFamily: "'JetBrains Mono','IBM Plex Mono',monospace", fontSize: "0.600rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(200,169,110,0.78)" }}>
-              LOG_ENTRY_{String(currentQ + 1).padStart(2, '0')}_OF_15 · LP-MOD-REACH
+              LOG_ENTRY_{String(currentQ + 1).padStart(2, '0')}_OF_14 · LP-MOD-REACH
             </p>
             <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.600rem", letterSpacing: "0.10em", color: "rgba(255,255,255,0.52)" }}>
               {new Date().toISOString().replace("T"," ").substring(0,19)} UTC
             </p>
           </div>
-          {/* 15-cell data grid progress */}
+          {/* 14-cell data grid progress */}
           <div style={{ marginBottom: "3rem" }}>
             <p style={{ fontFamily: "'JetBrains Mono','IBM Plex Mono',monospace", fontSize: "0.571rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(200,169,110,0.80)", marginBottom: "8px" }}>
               LP-REACH-SCAN · {CATEGORIES[currentCatIdx].full} · SECTION {currentCatIdx + 1} OF 5
             </p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(15, 1fr)", gap: 3 }}>
-              {Array.from({ length: 15 }, (_, i) => (
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(14, 1fr)", gap: 3 }}>
+              {Array.from({ length: 14 }, (_, i) => (
                 <div key={i} style={{
                   height: 8,
                   background: i < currentQ ? "#C8A96E" : i === currentQ ? "rgba(200,169,110,0.35)" : "rgba(255,255,255,0.07)",
@@ -303,189 +251,6 @@ export default function REACHAssessmentPage() {
       )}
 
       {/* ── OPEN TEXT (Q15) ───────────────────────────── */}
-      {phase === "open" && (
-        <div style={{ ...wrap, paddingTop: "100px", paddingBottom: "80px" }}>
-          <div style={{ display: "flex", gap: "0.5rem", marginBottom: "3rem", alignItems: "center" }}>
-            {CATEGORIES.map((c, i) => (
-              <div key={i} style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
-                <div style={{
-                  width: 8, height: 8, borderRadius: 0,
-                  background: "#C8A96E", opacity: i === 4 ? 1 : 0.5,
-                }} />
-                {i < 4 && <div style={{ width: 24, height: 1, background: "rgba(255,255,255,0.12)" }} />}
-              </div>
-            ))}
-            <span style={{ fontSize: "0.714rem", color: "rgba(255,255,255,0.65)", marginLeft: "0.5rem" }}>5 of 5</span>
-          </div>
-
-          <p style={{
-            fontFamily: "'JetBrains Mono', 'IBM Plex Mono', monospace",
-            fontSize: "0.714rem", fontWeight: 700, letterSpacing: "0.16em",
-            textTransform: "uppercase", color: "#C8A96E", marginBottom: "2rem",
-          }}>
-            OPERATIONAL DISCIPLINE — H
-          </p>
-
-          <p style={{
-            fontFamily: "'Newsreader', 'Playfair Display', serif", fontWeight: 600,
-            fontSize: "clamp(1.1rem, 2.5vw, 1.4rem)", color: "#FFFFFF",
-            lineHeight: 1.55, marginBottom: "2rem", maxWidth: 540,
-          }}>
-            What concerns you most about starting a trucking operation?
-          </p>
-
-          <textarea
-            data-testid="reach-open-input"
-            value={openAnswer}
-            onChange={(e) => setOpenAnswer(e.target.value)}
-            placeholder="Share your honest answer. This helps us send you the right preparation resources."
-            rows={4}
-            style={{
-              width: "100%", background: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(255,255,255,0.15)", color: "#FFFFFF",
-              fontFamily: "'Instrument Sans', sans-serif", fontSize: "1.1rem",
-              padding: "1rem 1.25rem", resize: "vertical", boxSizing: "border-box",
-              marginBottom: "1.5rem", outline: "none",
-            }}
-          />
-
-          <button
-            data-testid="reach-open-submit"
-            onClick={handleOpenSubmit}
-            className="lp-scan-btn"
-            style={{
-              minHeight: 52, background: "#C8A96E", color: "#FAF8F4", border: "none",
-              fontFamily: "'Inter', sans-serif", fontWeight: 700, fontSize: "1.1rem",
-              letterSpacing: "0.08em", textTransform: "uppercase", cursor: "pointer",
-              padding: "1rem 2.5rem", transition: "background 0.2s",
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.background = "#D4B87A")}
-            onMouseLeave={(e) => (e.currentTarget.style.background = "#C8A96E")}
-          >
-            Complete Assessment
-          </button>
-          <p style={{ fontSize: "0.714rem", color: "rgba(255,255,255,0.65)", marginTop: "1rem", fontFamily: "'JetBrains Mono', 'IBM Plex Mono', monospace", letterSpacing: "0.1em", textTransform: "uppercase" }}>
-            OPERATIONAL DISCIPLINE — FINAL QUESTION
-          </p>
-        </div>
-      )}
-
-      {/* ── ICP PROFILE PHASE (LP-WRK-001 §7.1) ────────── */}
-      {phase === "profile" && (() => {
-        const PROFILE_STEPS = [
-          {
-            code: "LP-ICP-01 · AUTHORITY WINDOW",
-            q: "When did FMCSA grant your MC/DOT authority?",
-            type: "date",
-          },
-          {
-            code: "LP-ICP-02 · FLEET PROFILE",
-            q: "How many power units do you currently operate?",
-            type: "options",
-            opts: [
-              { label: "1–3 units — owner-operator", val: "1-3" },
-              { label: "4–5 units — small fleet",    val: "4-5" },
-              { label: "6–10 units",                 val: "6-10" },
-              { label: "11+ units",                  val: "11+" },
-              { label: "No equipment yet",           val: "none" },
-            ],
-            onSelect: (v) => { setFleetSize(v); setProfileStep(2); },
-          },
-          {
-            code: "LP-ICP-03 · COMPLIANCE FILE STATE",
-            q: "Which best describes your current compliance file situation?",
-            type: "options",
-            opts: [
-              { label: "I have nothing. I don't know where to start.",            val: "nothing" },
-              { label: "I have some documents but I'm not sure they're right.",   val: "some_docs_unsure" },
-              { label: "I have documents but haven't organized them properly.",   val: "have_disorganized" },
-              { label: "I have a system but it hasn't been reviewed.",            val: "system_unreviewed" },
-              { label: "I have a compliance consultant handling this.",           val: "consultant" },
-            ],
-            onSelect: (v) => { setFileState(v); setProfileStep(3); },
-          },
-          {
-            code: "LP-ICP-04 · DECISION STRUCTURE",
-            q: "What is your role in this operation?",
-            type: "options",
-            opts: [
-              { label: "Sole owner — I make all decisions.",                      val: "sole_owner" },
-              { label: "Owner with a spouse or partner who is also involved.",    val: "owner_with_partner" },
-              { label: "Fleet manager — owner approval required for purchases.",  val: "fleet_manager" },
-              { label: "Employee — I am not the decision-maker.",                 val: "employee" },
-            ],
-            onSelect: (v) => { setDecisionAuthority(v); handleProfileComplete(); },
-          },
-        ];
-        const step = PROFILE_STEPS[profileStep];
-        return (
-          <div style={{ paddingTop: "80px", paddingBottom: "80px", minHeight: "calc(100vh - 64px)", fontFamily: "'JetBrains Mono','IBM Plex Mono',monospace" }}>
-            <div style={{ maxWidth: 640, margin: "0 auto", padding: "0 1.5rem" }}>
-
-              {/* Progress */}
-              <div style={{ display: "flex", alignItems: "center", gap: 4, marginBottom: "2.5rem" }}>
-                {[0,1,2,3].map(i => (
-                  <div key={i} style={{ flex: 1, height: 2, background: i <= profileStep ? "#C8A96E" : "rgba(255,255,255,0.08)", transition: "background 0.25s" }} />
-                ))}
-              </div>
-
-              <p style={{ fontFamily: "'JetBrains Mono','IBM Plex Mono',monospace", fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(200,169,110,0.7)", marginBottom: "1.25rem" }}>
-                {step.code}
-              </p>
-              <p style={{ fontFamily: "'Newsreader','Playfair Display',serif", fontWeight: 600, fontSize: "clamp(1.1rem,2.5vw,1.4rem)", color: "#FFFFFF", lineHeight: 1.55, marginBottom: "2.25rem", maxWidth: 540 }}>
-                {step.q}
-              </p>
-
-              {step.type === "date" ? (
-                <div>
-                  <input
-                    type="date"
-                    data-testid="reach-icp-date"
-                    value={authorityGrantDate}
-                    onChange={e => setAuthorityGrantDate(e.target.value)}
-                    style={{ fontFamily: "'JetBrains Mono','IBM Plex Mono',monospace", fontSize: "16px", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(200,169,110,0.25)", color: "#FFFFFF", padding: "0.875rem 1.25rem", minHeight: 52, width: "100%", maxWidth: 320, borderRadius: 0, outline: "none", colorScheme: "dark", boxSizing: "border-box", marginBottom: "1rem" }}
-                  />
-                  <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "0.5rem" }}>
-                    <button
-                      data-testid="reach-icp-date-submit"
-                      onClick={() => setProfileStep(1)}
-                      disabled={!authorityGrantDate}
-                      style={{ fontFamily: "'JetBrains Mono','IBM Plex Mono',monospace", fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", background: authorityGrantDate ? "#C8A96E" : "rgba(200,169,110,0.2)", color: authorityGrantDate ? "#1C2B3A" : "rgba(255,255,255,0.3)", border: "none", padding: "0.875rem 1.5rem", minHeight: 48, cursor: authorityGrantDate ? "pointer" : "default", borderRadius: 0 }}>
-                      CONTINUE →
-                    </button>
-                    <button
-                      data-testid="reach-icp-date-skip"
-                      onClick={() => { setAuthorityGrantDate(""); setProfileStep(1); }}
-                      style={{ fontFamily: "'JetBrains Mono','IBM Plex Mono',monospace", fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", background: "transparent", color: "rgba(250,248,244,0.72)", border: "1px solid rgba(255,255,255,0.12)", padding: "0.875rem 1.25rem", minHeight: 48, cursor: "pointer", borderRadius: 0 }}>
-                      NOT YET GRANTED
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <div style={{ display: "flex", flexDirection: "column", gap: "0.625rem" }}>
-                  {step.opts.map((opt, i) => (
-                    <button
-                      key={i}
-                      data-testid={`reach-icp-opt-${profileStep}-${i}`}
-                      onClick={() => step.onSelect(opt.val)}
-                      style={{ background: "rgba(21,36,51,0.8)", border: "1px solid rgba(200,169,110,0.2)", borderRadius: 0, color: "rgba(255,255,255,0.8)", fontFamily: "'Instrument Sans',sans-serif", fontSize: "1rem", padding: "0.875rem 1.5rem", textAlign: "left", cursor: "pointer", minHeight: 52, transition: "background 0.1s, border-color 0.1s" }}
-                      onMouseEnter={e => { e.currentTarget.style.background = "rgba(200,169,110,0.08)"; e.currentTarget.style.borderColor = "#C8A96E"; }}
-                      onMouseLeave={e => { e.currentTarget.style.background = "rgba(21,36,51,0.8)"; e.currentTarget.style.borderColor = "rgba(200,169,110,0.2)"; }}>
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              <p style={{ fontSize: 9, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.55)", marginTop: "2rem" }}>
-                LP-WRK-001 · QUALIFICATION PROFILE · STEP {profileStep + 1} OF 4
-              </p>
-            </div>
-          </div>
-        );
-      })()}
-
-      {/* ── ANALYZING ─────────────────────────────────── */}
       {phase === "analyzing" && (
         <div style={{
           paddingTop: "80px",
@@ -712,289 +477,41 @@ export default function REACHAssessmentPage() {
                 color: "rgba(255,255,255,0.58)", letterSpacing: "0.1em",
                 textTransform: "uppercase", marginTop: "1rem",
               }}>
-                {scores.total >= 32 ? "GO THRESHOLD MET — PROCEED TO GROUND 0"
+                {scores.total >= 32 ? "GO THRESHOLD MET — REVIEW YOUR NEXT STEP"
                   : scores.total >= 22 ? "WAIT THRESHOLD — GAPS IDENTIFIED"
                   : "NO-GO THRESHOLD — CRITICAL GAPS DETECTED"}
               </p>
             </div>
 
             {/* ── Issue 1: Result-specific bridge CTA — immediately below risk map ── */}
-            {result === "GO" && (
-              <div style={{
-                borderLeft: "3px solid #8B7355",
-                background: "rgba(200,169,110,0.05)",
-                border: "1px solid rgba(200,169,110,0.22)",
-                padding: "1.75rem 1.75rem",
-                marginBottom: "2.5rem",
-              }}>
-                <p style={{
-                  fontFamily: "'Inter', sans-serif", fontSize: "0.714rem", fontWeight: 700,
-                  letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(200,169,110,0.80)",
-                  marginBottom: "0.875rem",
-                }}>NEXT STEP — QUALIFIED OPERATOR</p>
-                <p style={{
-                  fontFamily: "'Inter', sans-serif", fontSize: "1rem",
-                  color: "rgba(255,255,255,0.80)", lineHeight: 1.80, marginBottom: "1.5rem",
-                }}>
-                  {scores.a < 9
-                    ? `Your Authority Readiness score shows ${9 - scores.a} point${9 - scores.a > 1 ? "s" : ""} of exposure — the most commonly cited gaps in new entrant audits. Ground 0 maps this exposure before you make any commitment.`
-                    : "Your foundation is structurally sound. Your operation qualifies for LP-COH-002 review. The next step is Ground 0."}
-                </p>
-                <a
-                  href="/launchpath-standard"
-                  data-testid="cta-standard-direct"
-                  style={{
-                    display: "inline-block", background: "#C8A96E", color: "#FAF8F4",
-                    fontFamily: "'Inter', sans-serif", fontWeight: 700, fontSize: "0.762rem",
-                    letterSpacing: "0.09em", textTransform: "uppercase", textDecoration: "none",
-                    padding: "1rem 2rem", transition: "background 0.2s",
-                  }}
-                  onMouseEnter={e => e.currentTarget.style.background = "#e8a520"}
-                  onMouseLeave={e => e.currentTarget.style.background = "#C8A96E"}
-                >
-                  PROCEED TO THE 90-DAY STANDARD →
-                </a>
-              </div>
-            )}
+            <section aria-label="Your next step" style={{ marginBottom: "2rem" }}>
+              <p style={{ color: "#FAF8F4", marginBottom: "1rem", lineHeight: 1.65 }}>
+                Start with your lowest-scoring area. Find one applicable record and write down where it lives. If it is missing or outdated, pick an owner and a date to address it.
+              </p>
+              <p style={{ color: "#FAF8F4", marginBottom: "1rem", lineHeight: 1.65 }}>
+                Your result is based on your answers. It is not an FMCSA finding, a go-ahead to operate, or a review of your records.
+              </p>
+              <ResultCTAs result={result} />
+              <p style={{ marginTop: "1rem" }}><Link to="/resources/new-carrier-check-ins" style={{ color: "#FAF8F4", textDecoration: "underline" }}>Use the free Day 30 and Day 60 check-ins</Link></p>
+            </section>
 
-            {result === "WAIT" && (() => {
-              const flagged = getFlaggedNames(scores);
-              return (
-                <div style={{
-                  borderLeft: "3px solid rgba(245,158,11,0.60)",
-                  background: "rgba(245,158,11,0.04)",
-                  border: "1px solid rgba(245,158,11,0.20)",
-                  padding: "1.75rem 1.75rem",
-                  marginBottom: "2.5rem",
-                }}>
-                  <p style={{
-                    fontFamily: "'Inter', sans-serif", fontSize: "0.714rem", fontWeight: 700,
-                    letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(245,158,11,0.65)",
-                    marginBottom: "0.875rem",
-                  }}>NEXT STEP — CLOSE THE GAPS FIRST</p>
-                  <p style={{
-                    fontFamily: "'Inter', sans-serif", fontSize: "1rem",
-                    color: "rgba(255,255,255,0.75)", lineHeight: 1.80, marginBottom: "1.5rem",
-                  }}>
-                    {flagged.length > 0
-                      ? `Your ${flagged.join(", ")} score${flagged.length > 1 ? "s indicate" : " indicates"} gaps that should be addressed before the Standard begins. Ground 0 gives you the framework. The 16 Deadly Sins shows the specific behaviors to resolve.`
-                      : "Your assessment indicates areas that should be strengthened before implementation begins. Ground 0 provides the preparation framework."}
-                  </p>
-                  <div style={{ display: "flex", gap: "0.875rem", flexWrap: "wrap" }}>
-                    <Link to="/16-deadly-sins" data-testid="cta-wait-sins" className="lp-scan-btn"
-                      style={{ display: "inline-block", background: "#F59E0B", color: "#FAF8F4", fontFamily: "'Inter', sans-serif", fontWeight: 700, fontSize: "0.857rem", letterSpacing: "0.09em", textTransform: "uppercase", textDecoration: "none", padding: "0.875rem 1.5rem", transition: "background 0.2s" }}
-                      onMouseEnter={e => e.currentTarget.style.background = "#f7b731"}
-                      onMouseLeave={e => e.currentTarget.style.background = "#F59E0B"}
-                    >Review the 16 Deadly Sins →</Link>
-                  </div>
-                </div>
-              );
-            })()}
-
-            {result === "NO-GO" && (
-              <div style={{
-                borderLeft: "3px solid rgba(248,113,113,0.50)",
-                background: "rgba(248,113,113,0.04)",
-                border: "1px solid rgba(248,113,113,0.18)",
-                padding: "1.75rem 1.75rem",
-                marginBottom: "2.5rem",
-              }}>
-                <p style={{
-                  fontFamily: "'Inter', sans-serif", fontSize: "0.714rem", fontWeight: 700,
-                  letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(248,113,113,0.65)",
-                  marginBottom: "0.875rem",
-                }}>NEXT STEP — RESOLVE THE CONDITIONS FIRST</p>
-                <p style={{
-                  fontFamily: "'Inter', sans-serif", fontSize: "1rem",
-                  color: "rgba(255,255,255,0.72)", lineHeight: 1.80, marginBottom: "1.5rem",
-                }}>
-                  This result protects you from a preventable financial loss. The conditions that caused it are resolvable. The Knowledge Center contains the resources to address each one. Return when your score changes.
-                </p>
-                <Link to="/knowledge-center" data-testid="cta-nogo-knowledge"
-                  style={{ display: "inline-block", background: "transparent", color: "rgba(255,255,255,0.70)", fontFamily: "'Inter', sans-serif", fontWeight: 700, fontSize: "0.857rem", letterSpacing: "0.09em", textTransform: "uppercase", textDecoration: "none", padding: "0.875rem 1.5rem", border: "1px solid rgba(255,255,255,0.22)", transition: "all 0.2s" }}
-                  onMouseEnter={e => e.currentTarget.style.background = "rgba(255,255,255,0.06)"}
-                  onMouseLeave={e => e.currentTarget.style.background = "transparent"}
-                >Explore the Knowledge Center →</Link>
-              </div>
-            )}
-
-            {/* Email capture */}
-            {!submitted ? (
-              <div data-testid="reach-email-block" style={{
-                borderTop: "1px solid rgba(255,255,255,0.07)",
-                paddingTop: "2rem",
-              }}>
-                <p style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: "0.714rem",
-                  color: "rgba(200,169,110,0.65)",
-                  letterSpacing: "0.18em",
-                  textTransform: "uppercase",
-                  marginBottom: "1rem",
-                }}>
-                  RECEIVE YOUR RESULTS BRIEF
-                </p>
-                <p style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: "1rem",
-                  color: "rgba(255,255,255,0.65)",
-                  lineHeight: 1.75,
-                  marginBottom: "1.5rem",
-                }}>
-                  Your full REACH summary — score breakdown, category feedback, and preparation resources — will arrive in your inbox within minutes.
-                </p>
-                <form onSubmit={handleEmailSubmit} style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-                  <input
-                    data-testid="reach-firstname-input"
-                    type="text"
-                    required
-                    value={firstName}
-                    onChange={(e) => setFirstName(e.target.value)}
-                    placeholder="First name"
-                    style={{
-                      padding: "1rem 1.25rem",
-                      fontFamily: "'Inter', sans-serif",
-                      fontSize: "1rem",
-                      background: "rgba(255,255,255,0.05)",
-                      border: "1px solid rgba(255,255,255,0.15)",
-                      color: "#FFFFFF",
-                      outline: "none",
-                      boxSizing: "border-box",
-                    }}
-                  />
-                  <input
-                    data-testid="reach-email-input"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Your operating email address"
-                    style={{
-                      padding: "1rem 1.25rem",
-                      fontFamily: "'Inter', sans-serif",
-                      fontSize: "1rem",
-                      background: "rgba(255,255,255,0.05)",
-                      border: "1px solid rgba(255,255,255,0.15)",
-                      color: "#FFFFFF",
-                      outline: "none",
-                      boxSizing: "border-box",
-                    }}
-                  />
-                  <button
-                    data-testid="reach-email-submit"
-                    type="submit"
-                    disabled={loading}
-                    className="lp-scan-btn"
-                    style={{
-                      minHeight: 52, background: "#C8A96E", color: "#FAF8F4", border: "none",
-                      fontFamily: "'Inter', sans-serif", fontWeight: 700, fontSize: "1rem",
-                      letterSpacing: "0.08em", textTransform: "uppercase",
-                      cursor: loading ? "wait" : "pointer", padding: "1rem",
-                      opacity: loading ? 0.8 : 1, transition: "background 0.2s",
-                    }}
-                    onMouseEnter={(e) => { if (!loading) e.currentTarget.style.background = "#D4B87A"; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.background = "#C8A96E"; }}
-                  >
-                    {loading ? "Sending..." : "Send My Results"}
+            <section aria-label="Optional results email" style={{ color: "#FAF8F4", borderTop: "1px solid #405364", paddingTop: "1.5rem" }}>
+              <h3 style={{ fontSize: "1.1rem", fontWeight: 700 }}>Want a copy by email?</h3>
+              <p style={{ margin: ".75rem 0" }}>Optional. If you submit, LaunchPath receives your email and scores and may send follow-up learning resources. You can unsubscribe from those emails. <Link to="/privacy-policy" style={{textDecoration: "underline"}}>Privacy policy</Link></p>
+              {emailStatus !== "success" && (
+                <form onSubmit={handleEmailSubmit} style={{ display: "grid", gap: ".65rem", maxWidth: 460 }}>
+                  <label htmlFor="reach-first-name">First name</label>
+                  <input id="reach-first-name" autoComplete="given-name" value={firstName} onChange={e => setFirstName(e.target.value)} style={{ padding: ".65rem", background: "#1C2B3A", border: "1px solid #768492", color: "#FAF8F4" }} />
+                  <label htmlFor="reach-email">Email</label>
+                  <input id="reach-email" type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} style={{ padding: ".65rem", background: "#1C2B3A", border: "1px solid #768492", color: "#FAF8F4" }} />
+                  <button type="submit" disabled={loading} style={{ minHeight: 48, background: "#C8A96E", color: "#1C2B3A", fontWeight: 700 }}>
+                    {loading ? "Requesting…" : "Email my results"}
                   </button>
                 </form>
-                <p style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: "0.762rem",
-                  color: "rgba(250,248,244,0.78)",
-                  marginTop: "0.875rem",
-                  fontStyle: "italic",
-                }}>
-                  No sales sequence. Results and preparation resources only.
-                </p>
-              </div>
-            ) : (
-              <div data-testid="reach-confirmed" style={{
-                borderTop: "1px solid rgba(255,255,255,0.07)",
-                paddingTop: "2rem",
-              }}>
-                <div style={{ height: 2, background: cfg.color, marginBottom: "1.5rem" }} />
-
-                {/* What This Means — only for WAIT/NO-GO */}
-                {result !== "GO" && (() => {
-                  const flagged = getFlaggedNames(scores);
-                  return (
-                    <div style={{ marginBottom: "2rem" }}>
-                      <p style={{
-                        fontFamily: "'Inter', sans-serif",
-                        fontSize: "0.714rem",
-                        fontWeight: 700,
-                        letterSpacing: "0.2em",
-                        textTransform: "uppercase",
-                        color: "rgba(200,169,110,0.65)",
-                        marginBottom: "0.875rem",
-                      }}>
-                        WHAT THIS MEANS
-                      </p>
-                      {flagged.length > 0 && (
-                        <p style={{
-                          fontFamily: "'Inter', sans-serif",
-                          fontSize: "1rem",
-                          color: "rgba(255,255,255,0.72)",
-                          lineHeight: 1.75,
-                          marginBottom: "1rem",
-                        }}>
-                          Your{" "}
-                          {flagged.length === 1
-                            ? flagged[0]
-                            : flagged.slice(0, -1).join(", ") + " and " + flagged[flagged.length - 1]}{" "}
-                          {flagged.length === 1 ? "score suggests" : "scores suggest"} areas that should be addressed before or during implementation.
-                        </p>
-                      )}
-                      <p style={{
-                        fontFamily: "'Inter', sans-serif",
-                        fontSize: "1rem",
-                        color: "rgba(255,255,255,0.52)",
-                        lineHeight: 1.7,
-                        marginBottom: 0,
-                      }}>
-                        {cfg.sub}
-                      </p>
-                    </div>
-                  );
-                })()}
-
-                {/* GO result simple message */}
-                {result === "GO" && (
-                  <p style={{
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: "1rem",
-                    color: "rgba(255,255,255,0.75)",
-                    lineHeight: 1.75,
-                    marginBottom: "2rem",
-                  }}>
-                    {cfg.sub}
-                  </p>
-                )}
-
-                {/* Result-specific CTAs */}
-                <ResultCTAs result={result} />
-
-                {/* Ground 0 closing statement */}
-                <div style={{
-                  marginTop: "2.5rem",
-                  padding: "1.25rem 1.5rem",
-                  borderLeft: "3px solid rgba(200,169,110,0.4)",
-                  background: "rgba(200,169,110,0.04)",
-                }}>
-                  <p style={{
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: "0.9rem",
-                    color: "rgba(255,255,255,0.6)",
-                    lineHeight: 1.8,
-                    margin: 0,
-                    fontStyle: "italic",
-                  }}>
-                    "GO means the conditions for survival exist. WAIT and NO-GO mean wisdom says 'not yet' — so you don't walk into a loss you can't afford."
-                  </p>
-                </div>
-              </div>
-            )}
+              )}
+              {emailStatus === "success" && <p role="status">Email requested. Your on-screen results are available above.</p>}
+              {emailStatus === "error" && <p role="alert">We couldn’t request the email. Your results are still available above; you can try again.</p>}
+            </section>
           </div>
         </div>
       )}
