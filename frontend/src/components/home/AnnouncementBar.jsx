@@ -16,7 +16,7 @@ export default function AnnouncementBar() {
           style={{ width: 8, height: 8, borderRadius: '50%', background: '#059669', display: 'inline-block', animation: 'lp-pulse 2s infinite' }}
         />
         <span data-testid="announcement-bar-message">
-          LaunchPath Standard &nbsp;·&nbsp; Enrollment Open &nbsp;·&nbsp; Now Accepting Qualified Carriers
+          LaunchPath &nbsp;·&nbsp; Self-guided carrier compliance resources
         </span>
       </p>
     </div>

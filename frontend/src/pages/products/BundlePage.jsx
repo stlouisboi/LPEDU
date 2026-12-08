@@ -445,10 +445,10 @@ export default function BundlePage() {
         <div style={{ maxWidth: 860, margin: "0 auto" }}>
           <Rail label="OPTION COMPARISON" />
           <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(1.75rem, 3vw, 2.5rem)", color: "#FFFFFF", lineHeight: 1.1, marginBottom: "0.875rem" }}>
-            Bundle vs. Guided Standard
+            What the bundle does and does not include
           </h2>
           <p style={{ fontSize: "1rem", color: "rgba(255,255,255,0.6)", lineHeight: 1.8, marginBottom: "2.5rem", maxWidth: 580 }}>
-            The $499 Bundle is the complete DIY path. The $2,500 Guided Standard adds a coach who verifies your implementation at five milestones and issues a Verified Registry ID upon completion.
+            The $499 bundle is self-guided. It does not include coaching, personal file reviews, or a credential. New guided enrollment is paused.
           </p>
 
           <div style={{ border: "1px solid rgba(255,255,255,0.08)", overflow: "hidden" }}>
@@ -460,8 +460,8 @@ export default function BundlePage() {
                 <p style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "1.25rem", color: "#FFFFFF" }}>$499</p>
               </div>
               <div style={{ padding: "1rem", textAlign: "center", borderLeft: `1px solid rgba(212,144,10,0.25)`, background: "rgba(212,144,10,0.05)" }}>
-                <p style={{ fontFamily: MONO, fontSize: "0.714rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: GOLD_DIM, marginBottom: "0.25rem" }}>GUIDED STANDARD</p>
-                <p style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "1.25rem", color: GOLD }}>$2,500</p>
+                <p style={{ fontFamily: MONO, fontSize: "0.714rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: GOLD_DIM, marginBottom: "0.25rem" }}>GUIDED STANDARD (PAUSED)</p>
+                <p style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "1.25rem", color: GOLD }}>Not booking</p>
               </div>
             </div>
             {/* Rows */}

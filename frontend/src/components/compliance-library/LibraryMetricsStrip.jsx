@@ -11,7 +11,7 @@ const STATS = [
   { val: '11',        label: 'Operational Briefs' },
   { val: '6',         label: 'Compliance Domains' },
   { val: '16',        label: 'Documented Failure Patterns' },
-  { val: '18-Month',  label: 'New Entrant Audit Window' },
+  { val: '18-Month',  label: 'New Entrant Monitoring Period' },
 ];
 
 export default function LibraryMetricsStrip() {

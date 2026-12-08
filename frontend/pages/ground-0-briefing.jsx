@@ -1,23 +1,19 @@
 import Head from 'next/head';
-import Ground0BriefingNewPage from '../src/pages/Ground0BriefingNewPage';
+import SelfGuidedStart from '../src/components/home/SelfGuidedStart';
 
 export default function Page() {
+  const title = 'Start Here | LaunchPath Self-Guided Resources';
+  const description = 'One-on-one briefing bookings are paused. Start with the free readiness check or explore self-guided carrier compliance resources.';
   return (
     <>
       <Head>
-        <title>Ground Zero Briefing | LaunchPath Standard — LP-COH-002</title>
-        <meta name="description" content="Request a private Ground Zero Briefing with Vince Lawrence. 20 minutes to review your USDOT compliance exposure and determine if LP-COH-002 is the right fit for your operation. No purchase required." />
-        <meta property="og:title" content="Ground Zero Briefing | LaunchPath Standard" />
-        <meta property="og:description" content="A 20-minute private review with Vince Lawrence. Your USDOT compliance telemetry, highest-risk exposure areas, and whether LP-COH-002 is the right fit." />
-        <meta property="og:image" content="https://www.launchpathedu.com/og-launchpath.png" />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Ground Zero Briefing | LaunchPath Standard" />
-        <meta name="twitter:description" content="A 20-minute private review with Vince Lawrence. Your USDOT compliance telemetry, highest-risk exposure areas, and whether LP-COH-002 is the right fit." />
-        <meta name="twitter:image" content="https://www.launchpathedu.com/og-launchpath.png" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
         <link rel="canonical" href="https://launchpathedu.com/ground-0-briefing" />
       </Head>
-      <Ground0BriefingNewPage />
+      <SelfGuidedStart formerBriefing />
     </>
   );
 }

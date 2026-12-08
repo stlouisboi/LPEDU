@@ -97,48 +97,15 @@ export const CATEGORY_INSIGHTS = [
 ];
 
 export const RESULT_CONFIG = {
-  GO: {
-    label: "REACH RESULT: GO",
-    color: "#22c55e",
-    rgb: "34,197,94",
-    headline: "The conditions to survive are there.",
-    bullets: [
-      "Your diagnostic is complete. Based on your responses, your operation qualifies for LaunchPath Standard review.",
-      "The next step is Ground 0 — a free module that maps your compliance exposure across all four pillars before you make any commitment.",
-      "Access Ground 0 below. No payment at this step.",
-    ],
-    cta: "Access Ground 0 — Free",
-    ctaHref: "/ground-0-briefing",
-    sub: "Your foundation is structurally sound. Your operation qualifies for LaunchPath Standard review. The next step is Ground 0.",
-  },
-  WAIT: {
-    label: "REACH RESULT: WAIT",
-    color: "#F59E0B",
-    rgb: "245,158,11",
-    headline: "The system is doing its job — telling you \"not yet\" before you burn money, time, and your family's patience.",
-    bullets: [
-      "WAIT is not failure. It's wisdom.",
-      "Your REACH check identified gaps in the areas listed below.",
-      "We'd rather tell you \"not yet\" than watch you lose a truck, a house, or a marriage you could have protected.",
-    ],
-    cta: "Return to Homepage",
-    ctaHref: "/",
-    sub: "WAIT means wisdom says 'not yet' so you don't walk into a loss you can't afford.",
-  },
-  "NO-GO": {
-    label: "REACH RESULT: NO-GO",
-    color: "#f87171",
-    rgb: "248,113,113",
-    headline: "This is the system protecting you.",
-    bullets: [
-      "NO-GO means the conditions for survival aren't in place right now. That's not a judgment — it's a reality check.",
-      "If you try to push through anyway, the road will correct that faster than any program.",
-      "Take time. Build your resources. Come back when the foundation is stronger.",
-    ],
-    cta: "Return to Homepage",
-    ctaHref: "/",
-    sub: "This result protects you from a preventable loss. It is not a rejection.",
-  },
+  GO: { label: "REACH RESULT: GO", color: "#22c55e", rgb: "34,197,94",
+    headline: "You reported fewer gaps. Keep your records current.",
+    bullets: ["Look through the category breakdown.", "Use the checklist to confirm that your records match what you reported."] },
+  WAIT: { label: "REACH RESULT: WAIT", color: "#F59E0B", rgb: "245,158,11",
+    headline: "Some areas need more attention.",
+    bullets: ["Start with the lowest-scoring category.", "Set a next action and a date for anything missing."] },
+  "NO-GO": { label: "REACH RESULT: NO-GO", color: "#f87171", rgb: "248,113,113",
+    headline: "Work on the gaps before relying on these records.",
+    bullets: ["Use the free guides to identify your first step.", "Follow any official notices or deadlines separately."] },
 };
 
 export const CATEGORY_GAP_CONFIG = [

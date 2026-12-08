@@ -85,7 +85,7 @@ export default function VerifyPage() {
         </h1>
 
         <p style={{ fontFamily: SANS, fontSize: '1.05rem', color: 'rgba(250,248,244,0.65)', lineHeight: 1.8, maxWidth: 580, margin: '0 0 3rem' }}>
-          Enter a registry ID to confirm a motor carrier has completed the LaunchPath Standard and holds a verified credential.
+          Enter a registry ID to look up a credential issued by LaunchPath. It is not an FMCSA credential, approval, or safety rating.
         </p>
 
         {/* Search form */}
@@ -199,7 +199,7 @@ export default function VerifyPage() {
                   <div style={{ marginTop: '2rem', padding: '1rem 1.25rem', background: 'rgba(200,169,110,0.04)', border: '1px solid rgba(200,169,110,0.1)' }}>
                     <p style={{ fontFamily: MONO, fontSize: 10, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(200,169,110,0.78)', marginBottom: '0.5rem' }}>Note for Brokers</p>
                     <p style={{ fontFamily: SANS, fontSize: '0.875rem', color: 'rgba(250,248,244,0.82)', lineHeight: 1.7, margin: 0 }}>
-                      This credential confirms the carrier completed a structured 90-day compliance program with verified file reviews. It does not replace standard carrier onboarding due diligence or insurance verification.
+                      This LaunchPath credential documents completion of the LaunchPath program. It does not confer FMCSA approval or replace carrier onboarding due diligence or insurance verification.
                     </p>
                   </div>
                 </div>

@@ -1,74 +1,19 @@
-import React from "react";
-import { Link } from "../../compat/Link";
+import { Link } from '../../compat/Link';
+
+const actions = {
+  GO: { href: '/products/new-entrant-packet', label: 'View the New Entrant Packet' },
+  WAIT: { href: '/knowledge-center/new-entrant-safety-audit-checklist', label: 'Review the free audit checklist' },
+  'NO-GO': { href: '/knowledge-center', label: 'Start with the free guides' },
+};
 
 export default function ResultCTAs({ result }) {
-  const sans = "'Inter', sans-serif";
-  const btnBase = {
-    display: "inline-flex", alignItems: "center", justifyContent: "center",
-    minHeight: 48, fontFamily: sans, fontWeight: 700,
-    fontSize: "0.868rem", letterSpacing: "0.08em",
-    textTransform: "uppercase", textDecoration: "none",
-    padding: "0.875rem 1.75rem", transition: "background 0.2s",
-  };
-
-  if (result === "GO") {
-    return (
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
-        <Link
-          to="/ground-0-briefing"
-          data-testid="cta-begin-ground-0"
-          style={{ ...btnBase, background: "#C8A96E", color: "#000F1F" }}
-          onMouseEnter={(e) => (e.currentTarget.style.background = "#e8a520")}
-          onMouseLeave={(e) => (e.currentTarget.style.background = "#C8A96E")}
-        >
-          Access Ground 0 — Free →
-        </Link>
-      </div>
-    );
-  }
-
-  if (result === "WAIT") {
-    return (
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}>
-        <button
-          data-testid="cta-retake"
-          onClick={() => window.location.reload()}
-          style={{ ...btnBase, background: "#8B7355", color: "#000F1F", cursor: "pointer" }}
-          onMouseEnter={(e) => (e.currentTarget.style.background = "#e8a520")}
-          onMouseLeave={(e) => (e.currentTarget.style.background = "#8B7355")}
-        >
-          Retake Assessment
-        </button>
-        <Link
-          to="/contact"
-          data-testid="cta-contact"
-          style={{ ...btnBase, background: "transparent", color: "rgba(250,248,244,0.82)", padding: "0.875rem 0.5rem", fontSize: "0.857rem" }}
-        >
-          Contact →
-        </Link>
-      </div>
-    );
-  }
-
-  // NO-GO
+  const action = actions[result];
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}>
-      <button
-        data-testid="cta-retake"
-        onClick={() => window.location.reload()}
-        style={{ ...btnBase, background: "transparent", color: "rgba(255,255,255,0.8)", border: "1px solid rgba(255,255,255,0.25)", cursor: "pointer" }}
-        onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(255,255,255,0.06)")}
-        onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
-      >
-        Retake Assessment
-      </button>
-      <Link
-        to="/contact"
-        data-testid="cta-contact"
-        style={{ ...btnBase, background: "transparent", color: "rgba(250,248,244,0.82)", padding: "0.875rem 0.5rem", fontSize: "0.857rem" }}
-      >
-        Contact →
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
+      <Link to={action.href} data-testid="reach-next-step" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 48, background: '#C8A96E', color: '#1C2B3A', padding: '.65rem 1rem', fontWeight: 700 }}>
+        {action.label} →
       </Link>
+      <button type="button" onClick={() => window.location.reload()} style={{ minHeight: 48, padding: '.65rem 1rem', border: '1px solid #C8A96E', color: '#FAF8F4', background: 'transparent' }}>Retake the check</button>
     </div>
   );
 }

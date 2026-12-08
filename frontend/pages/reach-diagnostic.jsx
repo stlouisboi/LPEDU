@@ -3,7 +3,7 @@ import REACHAssessmentPage from '../src/pages/REACHAssessmentPage';
 
 const SITE  = "https://launchpathedu.com";
 const TITLE = "REACH Diagnostic | FMCSA Compliance Gap Check | LaunchPath";
-const DESC  = "Find out how exposed your MC authority is before FMCSA does. The REACH diagnostic reveals whether danger can already reach your operation — GO, WAIT, or NO-GO.";
+const DESC  = "Take a free, self-guided carrier readiness check. Get an on-screen breakdown and choose what to work on next. No email required to see results.";
 const OG    = `${SITE}/og-launchpath.png`;
 
 export default function Page() {

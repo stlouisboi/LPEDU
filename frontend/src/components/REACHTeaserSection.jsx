@@ -26,7 +26,7 @@ const METRICS = [
   { key: "OP_DISCIPLINE", value: "REQUIRED" },
   { key: "AUTHORITY_READINESS", value: "VERIFIED" },
   { key: "DIAGNOSTIC_PRECEDENCE", value: "ABSOLUTE" },
-  { key: "DATA_POINTS", value: "15" },
+  { key: "DATA_POINTS", value: "14" },
   { key: "THRESHOLD_CLASS", value: "LP-STD-001" },
 ];
 
@@ -87,7 +87,7 @@ export function REACHTeaserSection({ onBegin, pillarStatuses }) {
             color: "rgba(255,255,255,0.72)", lineHeight: 1.75, maxWidth: 520,
             marginBottom: "0.75rem",
           }}>
-            This is not a quiz. It is a pre-inspection scan of your compliance exposure — the same exposure an FMCSA investigator would find if they opened your file today.
+            A self-check to help you spot possible gaps and decide what to work on first. It is not an audit.
           </p>
 
           <p style={{
@@ -111,7 +111,7 @@ export function REACHTeaserSection({ onBegin, pillarStatuses }) {
             color: "rgba(255,255,255,0.65)", lineHeight: 1.8, maxWidth: 520,
             marginBottom: "1.25rem",
           }}>
-            15 questions across your finances, records, drivers, and operating history. The purpose is not evaluation for its own sake — it is to identify where FMCSA already has reach into your operation, before they exercise it.
+            Fourteen questions about your finances, records, drivers, and operating history. Your answers help you choose which area to work on first.
           </p>
 
           {/* Scan-sequence indicator chips */}
@@ -259,13 +259,13 @@ export function REACHTeaserSection({ onBegin, pillarStatuses }) {
                 WHAT YOU GET AT THE END
               </p>
               <p style={{ fontFamily: mono, fontSize: "0.762rem", color: "rgba(250,248,244,0.85)", lineHeight: 1.65, marginBottom: "0.875rem" }}>
-                After 15 questions, you receive one of three ratings:
+                After 14 questions, you’ll get one of three self-check results:
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", marginBottom: "1rem" }}>
                 {[
-                  { label: "GO",    color: "#27ae60", desc: "Your foundation is structurally sound. Your operation qualifies for LP-COH-002 review. The next step is Ground 0." },
+                  { label: "GO",    color: "#27ae60", desc: "You reported fewer gaps. Use your breakdown to check the records you actually have." },
                   { label: "WAIT",  color: "#C8933F", desc: "Gaps exist in specific domains. You see exactly where — resources, records, drivers, or maintenance — and what needs to close before you push harder." },
-                  { label: "NO-GO", color: "#e74c3c", desc: "The foundation has failed points that put your authority at risk. We show you precisely where FMCSA or your insurer will reach you first, and what closes each one." },
+                  { label: "NO-GO", color: "#e74c3c", desc: "Your answers point to gaps that deserve attention. Use the free guides to pick your first next step." },
                 ].map(r => (
                   <div key={r.label} style={{ display: "flex", gap: "0.875rem", alignItems: "flex-start" }}>
                     <span style={{ fontFamily: mono, fontSize: "0.625rem", fontWeight: 700, color: r.color, letterSpacing: "0.10em", flexShrink: 0, minWidth: 50, marginTop: "0.1rem" }}>{r.label}</span>
