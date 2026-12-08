@@ -82,7 +82,7 @@ export default function LibraryPage() {
       tagline="The complete DIY compliance system for new motor carriers who want every document in one acquisition — before FMCSA asks for any of them."
       positioning={[
         "This is the full LaunchPath document library — eight compliance resources covering every FMCSA audit domain plus diagnostics and audit prep. It is the complete self-installation path for carriers who have assessed their exposure and are confident in self-directed implementation.",
-        "The Complete Library does not include guided installation, verification checkpoints, or Station Custodian access. Those are features of the LaunchPath Standard. If you want documents plus a structured self-install calendar at lower cost, the Document System Bundle ($499) covers the five domain packets with the folder architecture, implementation calendar, and master checklist.",
+        "The Complete Library is self-guided and does not include personal reviews or live calls. If you want a smaller set of resources, compare the Document System Bundle ($499).",
       ]}
       whatsInside={[
         "16 Deadly Sins Risk Map (LP-PKT-SINS) — Self-audit covering the 16 compliance failures that cause the most authority suspensions.",
@@ -105,9 +105,9 @@ export default function LibraryPage() {
         "A compliance consultant providing periodic document reviews and audit prep at $500–$1,500 per engagement.",
         "Generic trucking compliance templates without FMCSA-specific structure or new entrant context.",
       ]}
-      nextStepText="The Complete Library is the full DIY path. If you want the same documents installed with structured oversight — five verification checkpoints, a Station Custodian confirming installation at each stage, and an audit-readiness confirmation at completion — that is the LaunchPath Standard. It begins at Ground 0."
-      nextStepHref="/ground-0-briefing"
-      nextStepLabel="Explore the LaunchPath Standard →"
+      nextStepText="Use the free Day 30 and Day 60 check-ins to track what you’ve set up and what still needs work."
+      nextStepHref="/resources/new-carrier-check-ins"
+      nextStepLabel="Use the free check-ins →"
     >
       {/* Contents breakdown */}
       <FadeIn delay={160}>

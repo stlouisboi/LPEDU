@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 const VerifyPage = dynamic(() => import('../src/pages/verify/VerifyPage'), { ssr: false });
 
 const TITLE = 'Carrier Verification — LaunchPath Verified Registry';
-const DESC  = 'Confirm a motor carrier holds a verified LaunchPath credential. Enter their LP-VRF registry ID to check their compliance program completion status.';
+const DESC  = 'Look up a credential issued by LaunchPath. This registry does not verify FMCSA approval, operating authority, or a safety rating.';
 const OG    = 'https://launchpathedu.com/og-launchpath.png';
 const URL   = 'https://launchpathedu.com/verify';
 
